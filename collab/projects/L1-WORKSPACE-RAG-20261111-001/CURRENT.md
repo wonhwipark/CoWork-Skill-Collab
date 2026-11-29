@@ -1,5 +1,15 @@
 # L1-WORKSPACE-RAG-20261111-001 — CURRENT
 
+## 2026-11-30 KST — Source Map 추출 파일럿 r0005 독립 리뷰 반영 및 업무 GPT 인계
+
+- **판정:** 이전 r0004의 Windows 독립 리뷰 완료 및 영수증 일치. Claude 판정 `REVISE`(차단 2·주요 7·경미 5). r0005 설계는 14건을 반영해 §§2~8 수정·시험으로 연결했어요. 검토에 사용된 승인·요청 이력은 기존 RID에서 보존해요. [리뷰](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/b2fecbfcd53e10515bbb7add41dd8363d1611a6f/collab/reviews/REQ-L1-SOURCE-MAP-MD-CUTOVER-R1-20261129/REVIEW_RESULT_1.md) · [영수증](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/b2fecbfcd53e10515bbb7add41dd8363d1611a6f/collab/receipts/REQ-L1-SOURCE-MAP-MD-CUTOVER-R1-20261129/RECEIPT_1.md)
+- **인계:** [상세 업무 GPT 인계 r0005](https://github.com/wonhwipark/L1Work/blob/5c5472ed78eaec4350a983310f85a3721679de51/handoffs/L1_SOURCE_MAP_EXTRACTION_PILOT_HANDOFF_r0005_20261130_KST.md) · [L1Work 최신 인계 인덱스](https://github.com/wonhwipark/L1Work/blob/main/handoffs/README.md). 2026-11-30 01:46 KST 게시. 원격 본문 48,258 B 및 SHA-256 `dc12f707fcaa2668c5bbbdbf80dbeaca28b3898d50f8ca67c83062c2ffde16b7`, current-index와 README 확인.
+- **적용 핵심:** 지정 제품 모델의 CMake target·구성 및 실효 빌드 증거를 대조하고, MD 정본·직접/대체 읽기 확인 시 전환 과제로 진행해요. 기존 Writer의 manifest·JSONL·양방향 인덱스 계약을 재사용하고, P0 PASS·기존 MD 전수 정산·실제 기본 진입점 검증을 완료 조건으로 적용해요.
+- **확인 범위:** r0003 및 Updater r0005 원문 대조, 리뷰 14건 매핑, 예시 JSON/JSONL과 원격 바이트 점검 완료. 업무 G0, 실제 target 빌드, Writer/Reader 전환 및 Qwen 효과는 현장 확인 대기예요.
+- **다음 한 행동:** 업무 GPT가 r0005 실행 참조서를 사용해 기존 Work의 G0-1 읽기 전용 프롬프트를 만들고, 사용자가 전달한 로컬 Agent의 실제 실행본 증거를 대조해요.
+
+---
+
 ## 2026-11-29 KST — Viewer 운영 관리 Skill Management 구현 방안 독립 리뷰 신규 정식 접수
 
 - **구별:** 이전 설계 R1 `REQ-L1-VIEWER-SKILL-MANAGEMENT-DESIGN-R1-20261128`의 `REVISE` 판정은 유지. 이번 건은 구현 준비 인계 r0001·보완 설계 r0002·Linux G0 읽기 전용 요청에 대한 별도 정적 IMPLEMENTATION-READINESS 검토이며, 구현 코드 자체 리뷰는 아님.
