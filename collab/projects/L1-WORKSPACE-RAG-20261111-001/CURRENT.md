@@ -1,5 +1,14 @@
 # L1-WORKSPACE-RAG-20261111-001 — CURRENT
 
+## 2026-11-29 KST — Source Map 추출 파일럿 r0004 및 MD 정본 전환 독립 리뷰
+
+- **업무 GPT 인계:** [추출 파일럿 r0004](https://github.com/wonhwipark/L1Work/blob/d339ec41ae1b100367fafbc3f5cd4f6edfc904d8/handoffs/L1_SOURCE_MAP_EXTRACTION_PILOT_HANDOFF_r0004_20261129_KST.md)와 [최신 인덱스](https://github.com/wonhwipark/L1Work/blob/main/handoffs/README.md) 게시·readback 확인. 활성 Reader의 정본이 MD면 승인된 target에서 Updater·기존 Writer·Reader를 manifest/JSONL/양방향 인덱스 경로로 전환하고 정상 진입점의 저장·조회·증분 근거로 완료를 판정해요.
+- **독립 리뷰 입력:** [REQUEST](../../requests/REQ-L1-SOURCE-MAP-MD-CUTOVER-R1-20261129/REQUEST.md) · [SOURCE_PIN](../../requests/REQ-L1-SOURCE-MAP-MD-CUTOVER-R1-20261129/SOURCE_PIN.json) · [고정 ZIP](../../packages/l1_source_map_extraction_pilot_r0004_1129_REVIEW_INPUT.zip). Commit A `31d54a5a27a73cc8936907ace4b403a0d00aa2c7`, PIN Commit B `f17d4e909075fbbba682716a9e580ab13ec253e3`. 대상 MD 44877 bytes, SHA-256 `df137fdf0d324b590f0f97e4e16d7a5aa0340925d3b6d8e2627beab5c7bd1ef6`.
+- **상태:** 2026-11-29 19:40 KST 기준 REQUEST·ZIP·PIN 원격 일치. 보호 승인 기록과 READY의 입력 지문·READY 해시·유효 시각 대조. 실제 dispatch·리뷰 결과·영수증은 아직 확인되지 않았어요. 실제 업무 target 전환과 Qwen 효과는 현장 확인 대기예요.
+- **다음 한 행동:** 같은 요청 ID의 실행 기록과 결과·영수증을 확인해요.
+
+---
+
 ## 2026-11-28 KST — Viewer 운영 관리 Skill Management 독립 R1 완료 및 GPT 판정 REVISE
 
 - **설계:** [상세 설계 r0001](L1_VIEWER_OPERATIONS_SKILL_MANAGEMENT_DETAILED_DESIGN_r0001_20261128_KST.md) 게시. 운영 관리 하위 Read Only 화면, Linux 실제 설치·활성·공개 버전 분리, 기존 Job-list/Updater/Kernel/MCP 재사용, 상세 데이터 모델/권한·예외·20개 수락시험 제시.
