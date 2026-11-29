@@ -1,0 +1,23 @@
+{
+  "key_id": "cowork-approver-1",
+  "payload": {
+    "expires_at": "2026-11-29T12:38:47.453325+00:00",
+    "issued_at": "2026-11-29T10:38:47.453325+00:00",
+    "knowledge_refs_hash": "d84c599b38b661764ac1ef97be223d823d5a916ea7a4dfcabaf4d575e82c6652",
+    "local_policy_revision": "1",
+    "nonce": "65d66ea3a7283d8ffabbbb852df1bbde",
+    "package_path": "/SKILL-COLLAB/packages/l1_source_map_extraction_pilot_r0004_1129_REVIEW_INPUT.zip",
+    "package_sha256": "2f2002ff7afa8b4a22a98f459ecbd92f90ff2bc94ef1e7000cafc9cfdb2e6e38",
+    "package_size_bytes": 17270,
+    "ready_sha256": "adf8823607571ac861daafe315a3b3128be28be5cd2a30a4ca62f8c71a39fbaa",
+    "repo_id": "1451933830",
+    "request_id": "REQ-L1-SOURCE-MAP-MD-CUTOVER-R1-20261129",
+    "request_revision": "1",
+    "request_sha256": "933e48e20385ed5098c9c058f74393cfb141c496bc5c98d8e7fa2a7c8bc37e0c",
+    "run_policy_ref": "POLICY-STATIC-V1",
+    "schema": "SKILL_COLLAB_APPROVAL_PAYLOAD_V1",
+    "source_commit": "31d54a5a27a73cc8936907ace4b403a0d00aa2c7"
+  },
+  "schema": "SKILL_COLLAB_APPROVAL_SIG_V1",
+  "signature": "yGuC7B/I6ORnTU8zE7kUVOcoAKqAJRRtY+hRPfbZLJYksLongzcrtXwZ2yTy1k/LczqxiFrX2SkKQ+esZ+ZBCg=="
+}
