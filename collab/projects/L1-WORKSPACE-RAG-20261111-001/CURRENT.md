@@ -1,5 +1,16 @@
 # L1-WORKSPACE-RAG-20261111-001 — CURRENT
 
+## 2026-11-29 KST — Viewer 운영 관리 Skill Management 구현 방안 독립 리뷰 신규 정식 접수
+
+- **구별:** 이전 설계 R1 `REQ-L1-VIEWER-SKILL-MANAGEMENT-DESIGN-R1-20261128`의 `REVISE` 판정은 유지. 이번 건은 구현 준비 인계 r0001·보완 설계 r0002·Linux G0 읽기 전용 요청에 대한 별도 정적 IMPLEMENTATION-READINESS 검토이며, 구현 코드 자체 리뷰는 아님.
+- **요청·PIN:** [REQUEST](../../requests/REQ-L1-VIEWER-SKILL-MANAGEMENT-IMPLEMENTATION-R1-20261129/REQUEST.md) · [SOURCE_PIN](../../requests/REQ-L1-VIEWER-SKILL-MANAGEMENT-IMPLEMENTATION-R1-20261129/SOURCE_PIN.json) · [고정 4파일 ZIP](../../packages/l1_viewer_skill_management_implementation_r0001_1129_REVIEW_INPUT.zip).
+- **검증:** Commit A `c7b1000185c21667f96d88e0906a076f47faa685`에 REQUEST+ZIP 동시 게시, Commit B `23afb17fab9bae9db54759f1c9effbb8e0aa88d6`에 PIN 별도 게시. ZIP 56,254 bytes, SHA-256 `b41a0778a9d6b3390905272c85f70eb0d7db8ff7b46136ab04a0748875c63485`. 원격 ZIP 바이트 재조회 SHA/크기 일치, 고정 문서 3개 원문 SHA와 ZIP 4항목 대조, 동일 요청 ID·revision·scope 문자열 확인. 요청 `skill_id=l1-workspace-viewer`, Windows `STATIC_ONLY`.
+- **현재:** `SUBMITTED_AWAITING_PROTECTED_SIGNER`. 마지막 조회 시 REQUEST·PIN 존재, `APPROVAL_SIG/READY` 미확인, 실제 독립 리뷰 결과·영수증도 미확인. 사용자의 리뷰 지시는 유효한 요청 의도이며 운영 signer 위임·서명을 대신하지 않음. 대상 skill_id가 현재 자동 위임 범위인지 호스트 검증 필요. **동일 요청 재제출·서명·READY 임의 생성 금지**.
+- **업무 경계:** Linux G0/활성 Viewer/read provider ACL 실측 = `NOT_VERIFIED`; UI 합성 구현·Linux 시험·운영 배포 = `NOT_RUN`. 리뷰 문서·PUBLIC 입력 게시가 호스트 실행/운영 전환 승인이 아님.
+- **NEXT_ONE_ACTION:** 기존 Windows 보호 signer에서 이 신규 RID의 위임/수동 승인 자격과 중복·READY·dispatch를 실제 확인하고, 같은 RID의 결과·영수증을 readback 후 GPT 판정. 새로운 RID/Job 또는 모델 재호출 금지.
+
+---
+
 ## 2026-11-29 KST — Source Map 추출 파일럿 r0004 및 MD 정본 전환 독립 리뷰
 
 - **업무 GPT 인계:** [추출 파일럿 r0004](https://github.com/wonhwipark/L1Work/blob/d339ec41ae1b100367fafbc3f5cd4f6edfc904d8/handoffs/L1_SOURCE_MAP_EXTRACTION_PILOT_HANDOFF_r0004_20261129_KST.md)와 [최신 인덱스](https://github.com/wonhwipark/L1Work/blob/main/handoffs/README.md) 게시·readback 확인. 활성 Reader의 정본이 MD면 승인된 target에서 Updater·기존 Writer·Reader를 manifest/JSONL/양방향 인덱스 경로로 전환하고 정상 진입점의 저장·조회·증분 근거로 완료를 판정해요.
