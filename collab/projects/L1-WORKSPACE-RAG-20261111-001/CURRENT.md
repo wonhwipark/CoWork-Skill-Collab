@@ -1,5 +1,14 @@
 # L1-WORKSPACE-RAG-20261111-001 — CURRENT
 
+## 2026-12-01 KST — Recovery r0010 독립 리뷰 완료 및 GPT 판정 CHANGES_REQUIRED
+
+- **현재 상태:** INDEPENDENT_REVIEW=COMPLETED / GPT_MANUAL_DISPOSITION=ACCEPT_REVIEW_CHANGES_REQUIRED / FINAL_HANDOFF=HOLD / LOCAL_FIX=HOLD. [GPT 판정 및 18건 반영 매핑](GPT_RECOVERY_AUTONOMOUS_FIX_R0010_R1_DISPOSITION_r0001_20261201_KST.md) · [리뷰](../../reviews/REQ-L1-CHANNEL-RECOVERY-AUTONOMOUS-FIX-R1-20261201/REVIEW_RESULT_1.md) · [영수증](../../receipts/REQ-L1-CHANNEL-RECOVERY-AUTONOMOUS-FIX-R1-20261201/RECEIPT_1.md). 기존 SCOPE 대기 기록은 이 완료 상태로 해소. 결과 4 BLOCKING/9 MAJOR/5 MINOR 수용.
+- **원격 확인:** APPROVAL_SIG/READY/DISPATCH_1/RESULT_1/RECEIPT_1 존재, RID/rev/패키지 SHA/processing_key/핀·승인 payload 일치, receipt ok=true. 호스트 보고 단발 승인, 00:56 dispatch/01:00 완료, USD0.71, Telegram 전송 수락, 자동 GPT job skipped. 호스트 직접 실측·서명 암호학적 재검증 없음. 신규 요청/운영 설정·위임 변경 없음.
+- **핵심 보완:** 사전 외부 정책·결정형 gate(자체 승인 금지), 분석/수정/build content digest 및 음성 대조, 모델 판정과 검증 수준 구분, always-HOLD 실패 및 양성 E2E; 모든 후보 V4 선판정→Fix Unit 구성→단위별 수정/보고/다음 unit. Source Map 조회·원문 검증 및 DENIED/예산/P0/효과 조건 강화. 기존 provider 재사용과 실제 G0 확인, 개발 사본 분리.
+- **NEXT_ONE_ACTION:** r0011 마이크로 설계 및 업무 GPT 실행 지침에 18건 반영·자체검토, 이후 승인된 최종 인계. 읽기 전용 G0 가능. 제품 수정·스킬 설치/구현·L1Work 최신 인계·아키텍처 정본 개정은 미수행. 기존 r0008 인계 유지, 추가 독립 리뷰 없음.
+
+---
+
 ## 2026-12-01 KST — Channel Recovery 자율 실행·로컬 수정 마이크로 설계 r0010 정식 리뷰 접수
 
 - **설계 후보:** [r0010](L1_CHANNEL_RECOVERY_AUTONOMOUS_FIX_PIPELINE_MICRO_DESIGN_r0010_20261201_KST.md), commit `fd2be45fbef458c6425470ebd0558ea80908bf4d`, blob `ee89f97feaf5c572de23cab9c11dac29d2c495a2`, 24,999 bytes, SHA-256 `1bcca781e99cb45faeedd94b2e7c0a668ae77cbc737da20c110834f9ed335b6f`. r0008 계약 유지, 사용자 단일 요청 PR/CL/이슈→자체 V4 판정→승인 로컬 격리 branch·code-fix·검증→후보 보고·다음 후보→최종 보고. Source Map r0005 정확 조회/원문 검증/권한·pin, 기존 스킬 REUSE/CONNECT, 별도 효과 비교. 업무 GPT는 개발 관리만; 정상 실행에 중간 필수 개입 없음.
