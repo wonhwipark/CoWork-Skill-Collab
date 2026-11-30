@@ -45,7 +45,8 @@ class SubmitTests(unittest.TestCase):
         self.pkg = self.drafts / 'synthetic_v0_1_0_1121.zip'
         self.pkg.write_bytes(buf.getvalue())
         self.req = self.drafts / 'REQUEST.md'
-        self.req.write_text(f'''---
+        # LF bytes on every platform: Windows text mode would write CRLF and the gate requires LF.
+        self.req.write_bytes(f'''---
 schema: SKILL_COLLAB_REVIEW_REQUEST_V1
 state: SUBMITTED
 request_id: {RID}
@@ -61,7 +62,9 @@ package_size_bytes: {self.pkg.stat().st_size}
 run_policy_ref: POLICY-STATIC-V1
 ---
 # Synthetic
-''')
+Architecture-Context: NOT_APPLICABLE
+Architecture-Context-Reason: synthetic transport fixture
+'''.encode('utf-8'))
         self.config = self.drafts / 'reviewer.config.json'
         self.config.write_text(json.dumps({
             'review_policy': {'known_run_policy_refs': {

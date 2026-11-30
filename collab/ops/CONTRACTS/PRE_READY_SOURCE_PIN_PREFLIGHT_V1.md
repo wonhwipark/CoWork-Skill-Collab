@@ -1,5 +1,51 @@
 # CoWork REVIEW REQUEST/PIN/ZIP 게시 전 필수 정합성 검증 V1
 
+## 결정 r0013 — 제출 검사의 코드화와 API 경로 동등 검증 (2026-12-01 KST)
+
+r0012의 제출자 동작을 `collab/ops/review_publication_checks.py`가 검사한다. **신규 게시에만** 적용하며 기존 REQUEST/READY/서명/결과는 다시 판정하지 않는다. 통과는 승인·서명·READY·모델 호출 권한이 아니다.
+
+### 실행 방법
+
+- Python 제출기(`submit_review_request.py`, staged 진입 포함): 검증된 원격 main HEAD에서 Commit A 전에 자동 실행. 실패하면 아무것도 커밋하지 않는다.
+- 같은 함수의 단독 실행(API 게시자 포함): `python collab/ops/review_request_gate.py publication --request <REQUEST.md> --package <ZIP> --repo-root <전체 clone> --main-commit <별도로 확인한 원격 main HEAD>`. exit 0과 `publication_checks.status=PASS`만 통과.
+
+### REQUEST 필수 형식
+
+- 본문에 `Architecture-Context: REQUIRED` 또는 `Architecture-Context: NOT_APPLICABLE` 한 줄. NOT_APPLICABLE은 `Architecture-Context-Reason: <사유>` 한 줄이 추가로 필요하고 ZIP에 아키텍처 HTML 파일명을 넣지 않는다.
+- REQUIRED의 본문에는 정본의 revision, commit, git blob, SHA-256, bytes, ZIP entry와 적용 AR 번호(AR01~AR10)가 실제 manifest 값 그대로 있어야 한다.
+- front matter는 중복 key(중첩 knowledge_refs 포함), anchor, flow mapping, 참조 안의 주석을 거부한다. `knowledge_refs`는 `[]` 또는 `- path:`/`sha256:` 블록만.
+
+### `SOURCE_MANIFEST.json` (ZIP 루트, schema `REVIEW_SOURCE_MANIFEST_V1`)
+
+```json
+{"schema": "REVIEW_SOURCE_MANIFEST_V1",
+ "sources": [{"repo": "wonhwipark/CoWork-Skill-Collab", "path": "<repo 경로>", "commit": "<40 hex>", "git_blob": "<40 hex>",
+              "sha256": "<64 hex>", "bytes": 0, "entry": "<ZIP 항목>", "revision": "<아키텍처 정본은 필수>"}],
+ "generated": [{"entry": "<ZIP 항목>", "role": "<역할>", "basis": "<생성 근거>"}]}
+```
+
+- REQUIRED이면 필수. 아키텍처 source는 repo=CoWork, path=`collab/projects/COWORK-SKILL-DISCOVERY-20261112-001/CoWork_L1_Integrated_Architecture_20261125_KST.html`, entry=`evidence/CoWork_L1_Integrated_Architecture_20261125_KST.html`. 제출 HEAD의 같은 경로 blob과 달라지면 STALE로 차단(미러 불가).
+- 모든 ZIP 파일은 `sources`, `generated`, manifest 자신 중 정확히 하나. 그 외는 차단.
+- 각 source는 entry bytes·SHA-256·git blob과 해당 repo의 `commit:path` 원본이 바이트 일치하고, commit은 그 repo main의 조상이어야 한다. 허용 repo는 CoWork와 `wonhwipark/L1Work`. 원본을 읽을 수 없으면 차단한다.
+- NOT_APPLICABLE 패키지의 다른 용도 manifest(다른 파일명·schema)는 그대로 둔다. 루트 `SOURCE_MANIFEST.json`이 `REVIEW_SOURCE_MANIFEST*` schema를 선언하면 검증한다.
+
+### ZIP 안전성과 참조 상한
+
+- 차단: 경로 탈출·절대 경로·backslash·symlink·동일 이름, 대소문자만 다른 파일/폴더 이름, 파일/폴더 충돌, Windows에서 바뀌거나 만들 수 없는 이름(후행 점·공백, 장치명, `<>:"|?*`, 제어문자), 루트의 `__SKILL_COLLAB_CONTEXT__`(대소문자 변형 포함, 하위 폴더의 같은 이름은 허용), 5,000 항목 또는 전개 200 MiB 초과, 실제 전개 후 bytes 불일치.
+- `knowledge_refs`: 원칙적으로 ZIP 동봉. 사용할 때 최대 8개, 파일당 262,144 B, 합계 524,288 B, `knowledge/`·`projects/`만, 중복 path 금지, 제출 HEAD bytes와 SHA-256 일치. (2026-12-01까지 실사용: 5개 요청, 최대 3개·56,865 B.)
+
+### API 직접 게시의 필수 증거
+
+API 게시자는 **위 함수를 게시할 REQUEST/ZIP의 동일 bytes에** 실행하고, 출력의 `request_sha256`, `package_sha256`, `publication_checks`(verified_head, sources, manifest)를 게시 기록에 남긴다. 실행할 수 없으면 같은 항목 각각에 대해 직접 계산·원격 object 조회로 얻은 값(ZIP 항목 목록과 이름 검사 결과, 항목별 bytes·SHA-256·blob, 원본 commit:path 조회 결과, 제출 HEAD)을 남겨야 한다. 증거가 없으면 게시하지 않는다. `NOT_RUN` 표시는 통과가 아니다. 이 규칙은 API 직접 쓰기를 기술적으로 막지 않으며, 감시기는 이 검사를 대신하지 않는다.
+
+| 상황 | 판정 |
+|---|---|
+| 함수 exit 0, 출력의 SHA가 게시 bytes와 일치 | 게시 가능(승인은 별개) |
+| 함수 실행 불가, 항목별 직접 검증 증거 전부 일치 | 게시 가능, 검증 방식=수동 동등 |
+| 원본 하나라도 조회 불가, 항목 누락, `NOT_RUN`만 기록 | BLOCKED, 게시하지 않음 |
+| 검사 뒤 REQUEST/ZIP 또는 main HEAD 변경 | 처음부터 다시 검사 |
+
+
 ## 결정 r0012 — Architecture-Aware Review (2026-12-01 KST)
 
 GPT 판정 ACCEPT_WITH_CORRECTIONS: [Claude R1 결과](../../reviews/REQ-COWORK-ARCH-CONTEXT-REVIEW-R1-20261130/REVIEW_RESULT_1.md) · [판정서](../../projects/COWORK-SKILL-DISCOVERY-20261112-001/GPT_ARCHITECTURE_CONTEXT_REVIEW_DISPOSITION_r0001_20261201_KST.md). 아래는 신규 제출의 공통 절차이며 기존 승인/서명/READY/중복/UNCERTAIN 계약은 변경하지 않는다.

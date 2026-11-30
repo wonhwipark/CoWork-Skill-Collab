@@ -51,7 +51,9 @@ class GateTests(unittest.TestCase):
 
     def save_request(self):
         self.request.write_bytes(("---\n" + "".join(f"{key}: {val}\n" for key, val in self.fields.items()) +
-                                  "knowledge_refs: []\n---\n\n# Review\n").encode("utf-8"))
+                                  "knowledge_refs: []\n---\n\n# Review\n"
+                                  "Architecture-Context: NOT_APPLICABLE\n"
+                                  "Architecture-Context-Reason: synthetic gate fixture\n").encode("utf-8"))
 
     def pass_check(self, intent="design", max_usd="3.00"):
         return gate.check_request(self.request, self.package, self.config,

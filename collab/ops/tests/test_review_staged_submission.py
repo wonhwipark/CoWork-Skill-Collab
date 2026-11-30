@@ -13,6 +13,8 @@ from unittest.mock import patch
 
 # Only the entrypoint adapter is new. The real submitter and gate have their
 # independent regression suites; network and live signer are stubbed here.
+_STUBBED = ('review_request_gate', 'submit_review_request')
+_ORIGINAL = {name: sys.modules.get(name) for name in _STUBBED}
 gate = types.ModuleType('review_request_gate')
 class GateReject(ValueError): pass
 gate.GateReject = GateReject
@@ -30,6 +32,13 @@ submitter.submit = lambda **kwargs: {'status':'PREPUBLICATION_PASS_NOT_SUBMITTED
 sys.modules['submit_review_request'] = submitter
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import review_staged_submission as mod
+# The stubs are only for binding the entry module above. Leaving them in sys.modules would hand
+# them to every later test module in the same process.
+for _name, _module in _ORIGINAL.items():
+    if _module is None:
+        sys.modules.pop(_name, None)
+    else:
+        sys.modules[_name] = _module
 
 WORK = 'COWORK-CONTEXT-20261122'
 DRAFT = f'collab/projects/{WORK}/REVIEW_DRAFT.md'

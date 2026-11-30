@@ -17,6 +17,8 @@ import stat
 import sys
 import zipfile
 
+from review_publication_checks import GitSources, PublicationBlocked, check_publication
+
 REQ_ID = re.compile(r"REQ-[A-Z0-9][A-Z0-9-]{3,120}\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 REF = re.compile(r"[A-Z0-9][A-Z0-9-]{2,100}\Z")
@@ -181,16 +183,29 @@ def _check_request_inputs(request: Path, package: Path,
 
 def check_request_for_publication(request: Path, package: Path,
                                   *, intent: str = "independent",
-                                  required_budget: object = None) -> dict:
+                                  required_budget: object = None,
+                                  sources: "GitSources | None" = None) -> dict:
     """Strict immutable-input verification without a price or execution decision.
 
     Legacy intent spellings and price arguments remain caller-compatible,
     but no amount is parsed, compared, or required in any publication route.
+    Every new publication also passes review_publication_checks (contract r0013).
+    `sources` gives read-only access to the pinned originals; without it a request
+    that needs original comparison is blocked, never passed as unchecked.
     """
     result = _check_request_inputs(request, package, intent=intent,
                                    required_budget=required_budget)
     if result["run_policy_ref"] not in INTENTS[intent]:
         raise GateReject("RUN_POLICY_NOT_PUBLISHABLE_FOR_INTENT")
+    request_bytes = _read_file(request, limit=MAX_REQUEST)
+    package_bytes = _read_file(package, limit=MAX_PACKAGE)
+    if (hashlib.sha256(request_bytes).hexdigest() != result["request_sha256"]
+            or hashlib.sha256(package_bytes).hexdigest() != result["package_sha256"]):
+        raise GateReject("INPUT_CHANGED_DURING_CHECK")
+    try:
+        result["publication_checks"] = check_publication(request_bytes, package_bytes, sources)
+    except PublicationBlocked as e:
+        raise GateReject(str(e)) from e
     return result
 
 
@@ -235,10 +250,22 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--source-pin", type=Path, help="optional post-commit pin check")
             p.add_argument("--expected-repo-id", help="required with --source-pin")
             p.add_argument("--expected-source-commit", help="required with --source-pin")
+    p = subs.add_parser("publication", help="all new-publication checks; the same function the submitter runs")
+    p.add_argument("--request", required=True, type=Path)
+    p.add_argument("--package", required=True, type=Path, help="exact local ZIP bytes")
+    p.add_argument("--repo-root", required=True, type=Path, help="full clone of CoWork-Skill-Collab")
+    p.add_argument("--main-commit", required=True, help="remote main head, verified separately")
     args = parser.parse_args(argv)
     try:
         budget = None  # never parse a legacy price flag into an execution gate
-        if args.command == "select":
+        if args.command == "publication":
+            sources = GitSources(args.repo_root, args.main_commit)
+            try:
+                print(json.dumps(check_request_for_publication(args.request, args.package, sources=sources),
+                                 sort_keys=True, ensure_ascii=False))
+            finally:
+                sources.close()
+        elif args.command == "select":
             ref = select_policy(_json(args.live_config), args.intent, budget)
             print(json.dumps({"status": "POLICY_COMPATIBLE_NOT_APPROVED",
                               "selected_run_policy_ref": ref,
@@ -252,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
                 check_source_pin(args.source_pin, args.expected_repo_id, args.expected_source_commit)
                 result["source_pin"] = "PASS"
             print(json.dumps(result, sort_keys=True))
-    except (GateReject, OSError, UnicodeError) as e:
+    except (GateReject, PublicationBlocked, OSError, UnicodeError) as e:
         print("REQUEST_PREFLIGHT_BLOCKED: " + str(e), file=sys.stderr)
         return 2
     return 0

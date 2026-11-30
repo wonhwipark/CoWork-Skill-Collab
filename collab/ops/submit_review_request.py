@@ -17,6 +17,7 @@ import sys
 
 from review_request_gate import GateReject, check_request_for_publication
 from review_pin_preflight import PreflightBlocked, inspect
+from review_publication_checks import GitSources
 from source_pin import dumps_source_pin
 
 REPO = 'wonhwipark/CoWork-Skill-Collab'
@@ -133,13 +134,19 @@ def observe_remote_status(root: Path, rid: str, *, expected_origin: str | None =
 def submit(*, root: Path, request_draft: Path, package: Path,
            live_config: Path | None = None, publish: bool = False, expected_origin: str | None = None,
            approval_route: str = 'manual',
-           delegated_skills: tuple[str, ...] = ()) -> dict:
+           delegated_skills: tuple[str, ...] = (),
+           source_remotes: dict[str, str] | None = None) -> dict:
     root = root.resolve()
     original = require_clean_main(root, expected_origin=expected_origin)
     # REQUEST/PIN publication neither prices the review nor authorizes execution.
     # The installed Windows protected signer retains its own current gates.
-    result = check_request_for_publication(request_draft, package,
-                                           intent='independent')
+    # Originals are compared at the verified submission head, before Commit A.
+    sources = GitSources(root, original, source_remotes)
+    try:
+        result = check_request_for_publication(request_draft, package,
+                                               intent='independent', sources=sources)
+    finally:
+        sources.close()
     policy_advisory = 'NOT_APPLICABLE_HOST_OWNS_EXECUTION_AUTHORITY'
     rid = result['request_id']
     route = check_approval_route(result['skill_id'], approval_route, delegated_skills)
@@ -171,6 +178,7 @@ def submit(*, root: Path, request_draft: Path, package: Path,
         return {'status': 'PREPUBLICATION_PASS_NOT_SUBMITTED', 'request_id': rid,
                 **route, 'source_head': original, 'package_sha256': result['package_sha256'],
                 'host_policy_advisory': policy_advisory,
+                'publication_checks': result['publication_checks'],
                 'signer_authority': 'NOT_VERIFIED', 'ready': 'NOT_CREATED'}
     request_target = root / request_rel
     request_target.parent.mkdir(parents=True, exist_ok=False)
@@ -209,6 +217,7 @@ def submit(*, root: Path, request_draft: Path, package: Path,
             **route, 'source_commit': source_commit, 'pin_commit': pin_commit,
             'package_sha256': result['package_sha256'],
             'host_policy_advisory': policy_advisory,
+            'publication_checks': result['publication_checks'],
             'signer_authority': 'NOT_VERIFIED', 'ready': 'NOT_CREATED',
             'model_calls': 0}
 
