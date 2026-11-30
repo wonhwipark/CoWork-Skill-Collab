@@ -1,0 +1,23 @@
+{
+  "key_id": "cowork-approver-1",
+  "payload": {
+    "expires_at": "2026-11-30T16:46:12.189851+00:00",
+    "issued_at": "2026-11-30T14:46:12.189851+00:00",
+    "knowledge_refs_hash": "d84c599b38b661764ac1ef97be223d823d5a916ea7a4dfcabaf4d575e82c6652",
+    "local_policy_revision": "1",
+    "nonce": "e97c63f231254d48805fa69a7242575a",
+    "package_path": "/SKILL-COLLAB/packages/cowork_architecture_context_review_r0001_1130.zip",
+    "package_sha256": "784d76a867cf1ae7c50a4d57900a68c7af402e67788fef70af071479363d98af",
+    "package_size_bytes": 68101,
+    "ready_sha256": "e6887d082c3573c37b1861fdffe7899918a0d8b26b728b0ad1943c6d96572ec7",
+    "repo_id": "1451933830",
+    "request_id": "REQ-COWORK-ARCH-CONTEXT-REVIEW-R1-20261130",
+    "request_revision": "1",
+    "request_sha256": "27ff150df6d6d19f028b56ea7c7f0cac50519296613cbffeb160fbb3c89866d7",
+    "run_policy_ref": "POLICY-STATIC-V1",
+    "schema": "SKILL_COLLAB_APPROVAL_PAYLOAD_V1",
+    "source_commit": "e4982dd5c33ae2b335d87a39f7ee993e846b0596"
+  },
+  "schema": "SKILL_COLLAB_APPROVAL_SIG_V1",
+  "signature": "6v+fNP7ldBbW3dSNWeLnfW0SkoRAk8rl8xTirR8nqzxinG8ndeNQnY62S0D8P1SHLTWwA3A0kIGgz72Ld4EBAQ=="
+}
