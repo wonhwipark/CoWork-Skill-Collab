@@ -1,5 +1,15 @@
 # JOBLIST-NRTX-20261112-001 — CURRENT
 
+## 2026-11-30 KST — 공통 Job List 프롬프트 → LLM → Agent MCP E2E 구현 인계 r0002
+
+- **현재 상태:** DESIGN_HANDOFF=POSTED_REMOTE_VERIFIED / HOST_G0=NOT_RUN / IMPLEMENTATION=NOT_RUN / LLM_E2E=NOT_RUN / MCP_AGENT_READBACK=NOT_RUN. 기존 실행/리뷰 이력 및 별도 승인 경계 유지.
+- [업무 GPT 통합 인계 r0002](https://github.com/wonhwipark/L1Work/blob/main/handoffs/L1_JOBLIST_LLM_MCP_END_TO_END_IMPLEMENTATION_HANDOFF_r0002_20261130_KST.md) — L1Work main commit `98ed03da6bd37b1a5ed560109bcdf50b3226bf42`, 27339 B, SHA-256 `2f69529dbcc49fc0d80f23690db12bbf1cc17fa5c69fc4579b749d5617ee37ce`, 원격 본문 일치. 기존 인계 인덱스 job-mcp 항목에 r0002 등록, r0001 보완 참조 보존.
+- **범위:** 기존 Job-list/Worker/MCP 실행 계약 재사용, 필요한 공통 프롬프트/실제 모델·업무 검증/Result·Report·Receipt/동일 ID Agent readback 연결. G0~G7: 현장 조사, 설계, 최소 구현/회귀, no-model smoke, 실제 LLM smoke, Viewer 대표 업무, Updater·Recovery 연계, 운영 수락. 기존 설치/예약/update-only/승인·중복·보존 계약 유지. 새로운 실행 엔진·DB 불필요.
+- **근거·한계:** 공개 v0.4.39 활성 Viewer G0 1건 및 Worker/read bridge 파일 목록 확인, SKILL.md 과거 jobs: [] 설명 잔존. 공개 G0는 LLM 미호출; 실제 Linux 전체 소스·설치·Job 결과 및 과거 RACH 실행 여부 미확인. 이번 변경은 문서와 인덱스만, 신규 Job/모델/독립 리뷰/운영 변경 없음.
+- **NEXT_ONE_ACTION:** 업무 GPT가 r0002 §0·§6으로 로컬 G0 읽기 전용 조사와 모바일 Agent 기존 결과 조회를 대조하고 REUSE/CONNECT/PROVEN_GAP/UNKNOWN 및 최초 실패를 확정. 실제 모델 실행·설치·운영 전환은 해당 유효 승인 확인 후만.
+
+---
+
 ## 2026-11-18 KST — Job-list handoff 리뷰 원샷 준비·LIVE v0.2.25 최신 상태 반영
 
 - **최신 정본 조회:** Windows 결과에 따르면 watcher **v0.2.25 LIVE 설치·활성화 보고**. 일반 정책 `POLICY-STATIC-V1 = USD 1.50`는 등록, 그러나 `auto_delegation.json` 보호 위임의 요청당 한도는 **USD 1.00 유지**. 따라서 v0.2.25 설치/정책 등록만으로 이번 USD 1.50 리뷰 자동 서명이 허용되지 않음. 실제 Windows 프로세스·유효 수동 권한은 현장 검증 필요.
