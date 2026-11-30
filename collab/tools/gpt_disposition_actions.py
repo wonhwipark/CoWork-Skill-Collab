@@ -268,6 +268,62 @@ def git_changed(before: str, after: str) -> list[str]:
     return sorted(ids)
 
 
+RECOVERY_PREFIX = 'collab/projects/COWORK-AUTO-APPROVAL-20261115-001/GPT_DISPOSITION_RECOVERY_'
+
+
+def recovery_plan(root: Path, before: str, after: str, actor: str) -> dict | None:
+    """Only a new, owner-authored, single-file explicit recovery commit may select an old RID.
+
+    This is not an approval/signature or a replay of a Claude review. All normal
+    preflight, historical reservation and create-only request gates still apply.
+    """
+    require(re.fullmatch(r'[0-9a-f]{40}', before) is not None and before != '0' * 40 and
+            re.fullmatch(r'[0-9a-f]{40}', after) is not None, 'INVALID_PUSH_RANGE')
+    try:
+        subprocess.run(['git', 'merge-base', '--is-ancestor', before, after], cwd=root, check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        result = subprocess.run(['git', 'diff', '--no-renames', '--name-status', before, after],
+                                cwd=root, check=True, capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
+        raise Hold('UNVERIFIABLE_RECOVERY_DIFF') from e
+    lines = result.stdout.splitlines()
+    candidates = [line for line in lines if line.split('\t')[-1].startswith(RECOVERY_PREFIX)]
+    if not candidates:
+        return None
+    require(len(lines) == len(candidates) == 1 and actor == 'wonhwipark', 'RECOVERY_SINGLE_OWNER_COMMIT_REQUIRED')
+    status, _, path = candidates[0].partition('\t')
+    require(status == 'A' and path.startswith(RECOVERY_PREFIX) and path.endswith('.json'), 'RECOVERY_CREATE_ONLY_REQUIRED')
+    rid = path[len(RECOVERY_PREFIX):-5]
+    require(RID_RE.fullmatch(rid) is not None, 'RECOVERY_REQUEST_ID_INVALID')
+    plan = json_file(root / path)
+    require(plan.get('schema') == 'COWORK_GPT_DISPOSITION_RECOVERY_V1' and plan.get('request_id') == rid and
+            plan.get('intent') == 'FIRST_GPT_DISPOSITION_ONLY_NO_CLAUDE_REVIEW',
+            'RECOVERY_PLAN_INVALID')
+    for key, rel in (
+        ('request_sha256', f'collab/requests/{rid}/REQUEST.md'),
+        ('review_sha256', f'collab/reviews/{rid}/REVIEW_RESULT_1.md'),
+        ('receipt_sha256', f'collab/receipts/{rid}/RECEIPT_1.md'),
+    ):
+        require(hashlib.sha256(checked_file(root / rel)).hexdigest() == plan.get(key), 'RECOVERY_FROZEN_EVIDENCE_MISMATCH')
+    return plan
+
+
+def write_output(name: str, value: str) -> None:
+    path = os.environ.get('GITHUB_OUTPUT', '')
+    if path:
+        with open(path, 'a', encoding='utf-8') as output:
+            output.write(f'{name}={value}\n')
+
+
+def model_failure_output(rid: str, error: Hold) -> None:
+    # Only internally generated bounded codes, never arbitrary model/HTTP content.
+    reason = str(error)
+    if not re.fullmatch(r'[A-Z0-9_ ]{1,160}', reason):
+        reason = 'MODEL_FAILURE_NO_RETRY'
+    write_output('failed_request_id', rid)
+    write_output('failure_code', reason)
+
+
 def github_json(method: str, repo: str, path: str, token: str, payload: dict | None = None) -> tuple[int, dict]:
     url = 'https://api.github.com/repos/' + repo
     if path:
@@ -438,16 +494,28 @@ def main() -> int:
         require(bool(token), 'MISSING_GITHUB_TOKEN')
         code, info = github_json('GET', repo, '', token)
         require(code == 200 and info.get('private') is False, 'REPOSITORY_NOT_PUBLIC')
-        ids = [args.request_id] if args.request_id else git_changed(args.before, args.after)
+        recovery = None
+        if args.request_id:
+            ids = [args.request_id]
+        else:
+            recovery = recovery_plan(ROOT, args.before, args.after, os.environ.get('GITHUB_ACTOR', ''))
+            ids = [recovery['request_id']] if recovery else git_changed(args.before, args.after)
         require(len(ids) <= 1, 'MULTIPLE_REVIEWS_NEED_DISTINCT_EVENTS')
         for rid in ids:
             require(RID_RE.fullmatch(rid) is not None, 'INVALID_REQUEST_ID')
+            if not args.request_id and recovery is None and not (ROOT / 'collab' / 'receipts' / rid / 'RECEIPT_1.md').is_file():
+                print(f'WAIT: receipt not observed for {rid}; no claim or model call')
+                continue
             gptpath = f'collab/reviews/{rid}/GPT_DISPOSITION.json'
             claimpath = f'collab/reviews/{rid}/GPT_API_EXECUTION_CLAIM.json'
             for p in (gptpath, claimpath):
                 code, _ = github_json('GET', repo, 'contents/' + p, token)
                 require(code == 404, 'EXISTING_GPT_OR_CLAIM_NO_RETRY')
             evidence = preflight(ROOT, rid, repo_id, os.environ.get('COWORK_APPROVER_PUBLIC_KEY_B64'))
+            if recovery is not None:
+                require(recovery.get('request_revision') == evidence['request_revision'] and
+                        recovery.get('package_sha256') == evidence['package_sha256'],
+                        'RECOVERY_IDENTITY_MISMATCH')
             model = os.environ.get('COWORK_GPT_MODEL', '')
             require(bool(re.fullmatch(r'[A-Za-z0-9._-]{3,80}', model)), 'MODEL_NOT_APPROVED')
             api_key = os.environ.get('OPENAI_API_KEY', '')
@@ -472,7 +540,11 @@ def main() -> int:
             # Re-check after claim, before the only possible model invocation.
             code, _ = github_json('GET', repo, 'contents/' + gptpath, token)
             require(code == 404, 'DISPOSITION_APPEARED_AFTER_CLAIM')
-            verdict, usage = call_once(model, api_key, evidence['input'])
+            try:
+                verdict, usage = call_once(model, api_key, evidence['input'])
+            except Hold as exc:
+                model_failure_output(rid, exc)
+                raise
             disposition = {
                 'schema': 'COWORK_GPT_DISPOSITION_V1', 'request_id': rid,
                 'work_id': work_id, 'claim_scope': 'REQUEST_ID',
@@ -487,10 +559,7 @@ def main() -> int:
             }
             create_only(repo, gptpath, token, disposition, message=f'review: record GPT disposition for {rid} [skip ci]')
             # The GitHub output is set only after CREATE_ONLY publication/readback passed.
-            output_path = os.environ.get('GITHUB_OUTPUT', '')
-            if output_path:
-                with open(output_path, 'a', encoding='utf-8') as output:
-                    output.write(f'posted_request_id={rid}\n')
+            write_output('posted_request_id', rid)
             print(f'POSTED: {gptpath}; API response {usage["response_id"]}')
         return 0
     except Hold as e:

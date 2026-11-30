@@ -476,5 +476,48 @@ class BridgeTests(unittest.TestCase):
         self.assertFalse(any('ONE_CYCLE_CLAIM' in path for path in records))
 
 
+
+    def test_explicit_recovery_plan_requires_one_new_owner_file_and_frozen_bytes(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            rid = 'REQ-TEST-R2'
+            plan_path = bridge.RECOVERY_PREFIX + rid + '.json'
+            plan = {'schema': 'COWORK_GPT_DISPOSITION_RECOVERY_V1', 'request_id': rid,
+                    'intent': 'FIRST_GPT_DISPOSITION_ONLY_NO_CLAUDE_REVIEW'}
+            for key, rel in (('request_sha256', f'collab/requests/{rid}/REQUEST.md'),
+                             ('review_sha256', f'collab/reviews/{rid}/REVIEW_RESULT_1.md'),
+                             ('receipt_sha256', f'collab/receipts/{rid}/RECEIPT_1.md')):
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b'synthetic')
+                plan[key] = hashlib.sha256(b'synthetic').hexdigest()
+            path = root / plan_path
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(plan))
+            with patch.object(bridge.subprocess, 'run') as runner:
+                runner.return_value.stdout = 'A\t' + plan_path + '\n'
+                self.assertEqual(bridge.recovery_plan(root, 'a'*40, 'b'*40, 'wonhwipark'), plan)
+                with self.assertRaisesRegex(bridge.Hold, 'RECOVERY_SINGLE_OWNER'):
+                    bridge.recovery_plan(root, 'a'*40, 'b'*40, 'other')
+                runner.return_value.stdout = 'M\t' + plan_path + '\n'
+                with self.assertRaisesRegex(bridge.Hold, 'RECOVERY_CREATE_ONLY'):
+                    bridge.recovery_plan(root, 'a'*40, 'b'*40, 'wonhwipark')
+                runner.return_value.stdout = 'A\t' + plan_path + '\nM\tREADME.md\n'
+                with self.assertRaisesRegex(bridge.Hold, 'RECOVERY_SINGLE_OWNER'):
+                    bridge.recovery_plan(root, 'a'*40, 'b'*40, 'wonhwipark')
+                runner.return_value.stdout = 'A\t' + plan_path + '\n'
+                (root / f'collab/receipts/{rid}/RECEIPT_1.md').write_bytes(b'changed')
+                with self.assertRaisesRegex(bridge.Hold, 'RECOVERY_FROZEN_EVIDENCE'):
+                    bridge.recovery_plan(root, 'a'*40, 'b'*40, 'wonhwipark')
+
+    def test_model_failure_output_does_not_leak_arbitrary_text(self):
+        with tempfile.TemporaryDirectory() as td, patch.dict(os.environ, {'GITHUB_OUTPUT': td+'/out'}):
+            bridge.model_failure_output('REQ-TEST-R2', bridge.Hold('secret\npayload'))
+            s = (Path(td)/'out').read_text()
+            self.assertIn('failed_request_id=REQ-TEST-R2', s)
+            self.assertIn('failure_code=MODEL_FAILURE_NO_RETRY', s)
+            self.assertNotIn('secret', s)
+
+
 if __name__ == '__main__':
     unittest.main()

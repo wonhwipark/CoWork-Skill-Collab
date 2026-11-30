@@ -101,4 +101,38 @@ class TestTelegram(unittest.TestCase):
                     mod.checked_disposition(RID,'token','123456789')
 
 
+
+    def test_failure_notification_bound_to_run_and_claimed_once(self):
+        claim = {'schema':'COWORK_GPT_API_CLAIM_V1','request_id':RID,
+                 'claim_scope':'REQUEST_ID','github_run_id':ENV['GITHUB_RUN_ID'],
+                 'state':'CLAIMED_CALL_MAY_OCCUR_NO_AUTO_RETRY'}
+        events = []
+        with patch.object(mod,'get_json',return_value=(claim,b'{}')), \
+             patch.object(mod,'github',return_value=(404,{})), \
+             patch.object(mod,'claim_only',side_effect=lambda p,t,c: events.append(p)), \
+             patch.object(mod,'telegram_send',return_value=123) as bot:
+            self.assertTrue(mod.run_failure(RID,'MODEL_CALL_UNCERTAIN_NO_RETRY HTTP_STATUS_429',ENV).startswith('SENT'))
+            self.assertEqual(len(events),2)
+            self.assertTrue(events[0].endswith('FAILURE_CLAIM.json'))
+            self.assertTrue(events[1].endswith('FAILURE_RECEIPT.json'))
+            bot.assert_called_once()
+        with patch.object(mod,'get_json',return_value=({**claim,'github_run_id':'other'},b'{}')), \
+             patch.object(mod,'telegram_send') as bot:
+            with self.assertRaisesRegex(mod.Blocked,'FAILURE_NOT_FROM_THIS_RUN'):
+                mod.run_failure(RID,'MODEL_CALL_UNCERTAIN_NO_RETRY HTTP_STATUS_429',ENV)
+            bot.assert_not_called()
+
+    def test_failure_notification_duplicate_stops_before_send(self):
+        claim = {'schema':'COWORK_GPT_API_CLAIM_V1','request_id':RID,
+                 'claim_scope':'REQUEST_ID','github_run_id':ENV['GITHUB_RUN_ID'],
+                 'state':'CLAIMED_CALL_MAY_OCCUR_NO_AUTO_RETRY'}
+        with patch.object(mod,'get_json',return_value=(claim,b'{}')), \
+             patch.object(mod,'github',return_value=(404,{})), \
+             patch.object(mod,'claim_only',side_effect=mod.Blocked('NOTIFICATION_ALREADY_CLAIMED_OR_UNVERIFIED')), \
+             patch.object(mod,'telegram_send') as bot:
+            with self.assertRaises(mod.Blocked):
+                mod.run_failure(RID,'MODEL_CALL_UNCERTAIN_NO_RETRY HTTP_STATUS_429',ENV)
+            bot.assert_not_called()
+
+
 if __name__=='__main__':unittest.main()

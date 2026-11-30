@@ -192,12 +192,49 @@ def run(rid: str, env: dict[str, str]) -> str:
     return 'SENT: Telegram acknowledgement and GitHub receipt verified (' + rid + ')'
 
 
+def run_failure(rid: str, reason: str, env: dict[str, str]) -> str:
+    if env.get('COWORK_GPT_TELEGRAM_NOTIFY_ENABLED') != 'true':
+        return 'SKIP: Telegram notifier OFF; no send, no writes'
+    require(RID.fullmatch(rid) is not None and
+            re.fullmatch(r'MODEL_[A-Z0-9_ ]{1,154}', reason) is not None, 'INVALID_FAILURE_IDENTITY')
+    require(env.get('GITHUB_REPOSITORY') == REPO and env.get('GITHUB_REPOSITORY_ID') == REPO_ID and
+            env.get('GITHUB_REF') == 'refs/heads/main', 'REPOSITORY_CONTEXT_MISMATCH')
+    token = env.get('GITHUB_TOKEN', '')
+    bot = env.get('COWORK_TELEGRAM_BOT_TOKEN', '')
+    chat = env.get('COWORK_TELEGRAM_CHAT_ID', '')
+    run_id = env.get('GITHUB_RUN_ID', '')
+    require(bool(token) and bool(re.fullmatch(r'[0-9]{1,22}', run_id)), 'RUN_CONTEXT_MISSING')
+    require(BOT_TOKEN.fullmatch(bot) is not None and CHAT_ID.fullmatch(chat) is not None,
+            'TELEGRAM_SECRETS_MISSING_OR_INVALID')
+    base = f'collab/reviews/{rid}'
+    claim, raw = get_json(base + '/GPT_API_EXECUTION_CLAIM.json', token)
+    require(claim.get('schema') == 'COWORK_GPT_API_CLAIM_V1' and claim.get('request_id') == rid and
+            claim.get('claim_scope') == 'REQUEST_ID' and claim.get('state') == 'CLAIMED_CALL_MAY_OCCUR_NO_AUTO_RETRY' and
+            str(claim.get('github_run_id')) == run_id, 'FAILURE_NOT_FROM_THIS_RUN')
+    for suffix in ('GPT_DISPOSITION.json', 'GPT_TELEGRAM_FAILURE_RECEIPT.json'):
+        code, _ = github('GET', 'contents/' + base + '/' + suffix, token)
+        require(code == 404, 'SUCCESS_OR_FAILURE_RECEIPT_ALREADY_PRESENT')
+    data = {'schema': 'COWORK_GPT_TELEGRAM_FAILURE_V1', 'request_id': rid,
+            'github_run_id': run_id, 'failure_code': reason,
+            'execution_claim_sha256': hashlib.sha256(raw).hexdigest(),
+            'created_at': datetime.now(timezone.utc).isoformat()}
+    claim_only(base + '/GPT_TELEGRAM_FAILURE_CLAIM.json', token,
+               {**data, 'state': 'SEND_ATTEMPT_RESERVED_DO_NOT_AUTO_RETRY'})
+    msg = (f'[GPT 자동 판정 실패]\nRequest: {rid}\n오류: {reason}\n'
+           f'자동 재실행 금지. 실행 기록: https://github.com/{REPO}/actions/runs/{run_id}')
+    message_id = telegram_send(bot, chat, msg)
+    claim_only(base + '/GPT_TELEGRAM_FAILURE_RECEIPT.json', token,
+               {**data, 'state': 'TELEGRAM_SEND_ACKNOWLEDGED', 'telegram_message_id': message_id})
+    return 'SENT: failure notification acknowledgement verified (' + rid + ')'
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--request-id', required=True)
+    parser.add_argument('--failure-code', default='')
     args = parser.parse_args()
     try:
-        print(run(args.request_id, os.environ))
+        print(run_failure(args.request_id, args.failure_code, os.environ) if args.failure_code else run(args.request_id, os.environ))
         return 0
     except Blocked as e:
         print('BLOCKED: ' + str(e), file=sys.stderr)

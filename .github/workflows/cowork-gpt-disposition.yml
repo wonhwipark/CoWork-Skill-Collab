@@ -6,6 +6,7 @@ on:
     paths:
       - 'collab/reviews/**/REVIEW_RESULT_1.md'
       - 'collab/receipts/**/RECEIPT_1.md'
+      - 'collab/projects/COWORK-AUTO-APPROVAL-20261115-001/GPT_DISPOSITION_RECOVERY_REQ-*.json'
       - '.github/workflows/cowork-gpt-disposition.yml'
       - 'collab/tools/gpt_disposition_actions.py'
       - 'collab/tools/tests/test_gpt_disposition_actions.py'
@@ -53,6 +54,7 @@ jobs:
           python3 -m unittest discover -s collab/tools/tests -v
 
   gpt-disposition:
+    needs: offline-selftest
     # No GPT API call until explicitly and separately authorized and configured.
     if: >-
       github.repository == 'wonhwipark/CoWork-Skill-Collab' &&
@@ -116,6 +118,27 @@ jobs:
         run: |
           set -euo pipefail
           python3 collab/tools/gpt_disposition_telegram.py --request-id "$POSTED_REQUEST_ID"
+
+      - name: Notify one claimed model failure without retry (optional)
+        if: >-
+          failure() &&
+          steps.disposition.outputs.failed_request_id != '' &&
+          vars.COWORK_GPT_TELEGRAM_NOTIFY_ENABLED == 'true'
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REPOSITORY_ID: ${{ github.repository_id }}
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          COWORK_GPT_TELEGRAM_NOTIFY_ENABLED: ${{ vars.COWORK_GPT_TELEGRAM_NOTIFY_ENABLED }}
+          COWORK_TELEGRAM_BOT_TOKEN: ${{ secrets.COWORK_TELEGRAM_BOT_TOKEN }}
+          COWORK_TELEGRAM_CHAT_ID: ${{ secrets.COWORK_TELEGRAM_CHAT_ID }}
+          FAILED_REQUEST_ID: ${{ steps.disposition.outputs.failed_request_id }}
+          FAILURE_CODE: ${{ steps.disposition.outputs.failure_code }}
+        run: |
+          set -euo pipefail
+          python3 collab/tools/gpt_disposition_telegram.py --request-id "$FAILED_REQUEST_ID" --failure-code "$FAILURE_CODE"
 
   telegram-smoke:
     # No model, no review, no timer: owner must explicitly dispatch a single test.
