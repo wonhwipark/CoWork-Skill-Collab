@@ -1,0 +1,10 @@
+{
+  "schema": "COWORK_GPT_DISPOSITION_RECOVERY_V1",
+  "intent": "FIRST_GPT_DISPOSITION_ONLY_NO_CLAUDE_REVIEW",
+  "request_id": "REQ-L1-SOURCE-MAP-MD-CUTOVER-R1-20261129",
+  "request_revision": "1",
+  "package_sha256": "2f2002ff7afa8b4a22a98f459ecbd92f90ff2bc94ef1e7000cafc9cfdb2e6e38",
+  "request_sha256": "933e48e20385ed5098c9c058f74393cfb141c496bc5c98d8e7fa2a7c8bc37e0c",
+  "review_sha256": "b5086744623b688041cb536b61850512914f2397a473433591e086bbcac9880a",
+  "receipt_sha256": "cfa9c518798181e7300f783f2ec995235809898a1c60e8fbf9fb499377f0fe29"
+}
