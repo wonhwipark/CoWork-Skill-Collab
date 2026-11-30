@@ -1,0 +1,23 @@
+{
+  "key_id": "cowork-approver-1",
+  "payload": {
+    "expires_at": "2026-11-30T15:30:01.855913+00:00",
+    "issued_at": "2026-11-30T13:30:01.855913+00:00",
+    "knowledge_refs_hash": "d84c599b38b661764ac1ef97be223d823d5a916ea7a4dfcabaf4d575e82c6652",
+    "local_policy_revision": "1",
+    "nonce": "9401ac7b49e8283fedfb2778d5860b63",
+    "package_path": "/SKILL-COLLAB/packages/l1_viewer_skill_management_implementation_r0001_1129_REVIEW_INPUT.zip",
+    "package_sha256": "b41a0778a9d6b3390905272c85f70eb0d7db8ff7b46136ab04a0748875c63485",
+    "package_size_bytes": 56254,
+    "ready_sha256": "cb6b3c30fe8f166da815f8d897348d056490837b0502b2b296c0670bb9c6b696",
+    "repo_id": "1451933830",
+    "request_id": "REQ-L1-VIEWER-SKILL-MANAGEMENT-IMPLEMENTATION-R1-20261129",
+    "request_revision": "1",
+    "request_sha256": "f859e3877e05369fad913641f692dfbb654a1784a81a114ff53e35802beed2e7",
+    "run_policy_ref": "POLICY-STATIC-V1",
+    "schema": "SKILL_COLLAB_APPROVAL_PAYLOAD_V1",
+    "source_commit": "c7b1000185c21667f96d88e0906a076f47faa685"
+  },
+  "schema": "SKILL_COLLAB_APPROVAL_SIG_V1",
+  "signature": "ibSjbb27P0j/o59IXz3Yp5AoAqj/7zVAWbOEj8zeSQ8ndvLI2bawvxbvqWQeFEvD+7cqwbwMGxQHpYe4f+cMDg=="
+}
