@@ -1,6 +1,6 @@
 # CoWork 공통 맥락 브리프
 
-- 개정: r0020 / 2026-11-29 KST. 업무 GPT 접근 경계 및 스킬 운영 아키텍처 연결 정정. 자연어 협업 Claude 독립 리뷰 진입과 접수 이후 상태 회수 경로 정리. 운영 상태는 각 CURRENT/영수증에서 재확인.
+- 개정: r0021 / 2026-11-30 KST. Viewer의 독립 분석·운영 관리 책임 경계 연결. 업무 GPT 접근 경계 및 스킬 운영 아키텍처 연결 정정. 자연어 협업 Claude 독립 리뷰 진입과 접수 이후 상태 회수 경로 정리. 운영 상태는 각 CURRENT/영수증에서 재확인.
 - 저장소: **GitHub PUBLIC** `wonhwipark/CoWork-Skill-Collab`, branch `main` (2026-11-21 실제 visibility 조회). 기존 PRIVATE 경로·문구는 당시 이력. 회사 제한 자료·키/토큰의 신규 게시 허용이 아님.
 - 역할: 협업·L1 지식·관리 스킬의 **고정 지도**. 진행 상태·최신 버전·리뷰 결과·승인 대기·source blob을 복사하지 않는다.
 - 읽기: **이 지도 → 요청 목적에 맞는 CURRENT → 필요한 근거·계약·스킬 원문**. 현재 상태는 실행할 때 해당 정본을 조회한다.
@@ -26,7 +26,7 @@
 
 ## 0. 협업 → 업무·지식 → 피드백 전체 흐름
 
-- **통합 아키텍처 HTML r0002 (2026-11-29 사용자 설명 기준):** [CoWork 정본](projects/COWORK-SKILL-DISCOVERY-20261112-001/CoWork_L1_Integrated_Architecture_20261125_KST.html) · [L1Work handoffs 동일본](https://github.com/wonhwipark/L1Work/blob/main/handoffs/CoWork_L1_Integrated_Architecture_20261125_KST.html). 업무 GPT는 handoffs MD 읽기 및 텍스트 프롬프트 작성/판정만 가능하며 Linux 폴더·MCP 직접 접근 불가. 사용자 수동 전달 → Qwen 로컬 실행. Skill Updater는 Linux Cron 3시간 주기 또는 모바일 Agent → Linux MCP → Run Skill Updater 단발 호출로 갱신하며, Job List Run은 별도 실행 단계. 실제 호스트 실측 및 도구 식별자 확인은 별도.
+- **통합 아키텍처 HTML (사용자 확인 운영 구조 및 Viewer 코드 근거):** [CoWork 정본](projects/COWORK-SKILL-DISCOVERY-20261112-001/CoWork_L1_Integrated_Architecture_20261125_KST.html) · [L1Work handoffs 동일본](https://github.com/wonhwipark/L1Work/blob/main/handoffs/CoWork_L1_Integrated_Architecture_20261125_KST.html). 업무 GPT는 handoffs MD 읽기 및 텍스트 프롬프트 작성/판정만 가능하며 Linux 폴더·MCP 직접 접근 불가. 사용자 수동 전달 → Qwen 로컬 실행. Skill Updater는 Linux Cron 3시간 주기 또는 모바일 Agent → Linux MCP → Run Skill Updater 단발 호출로 갱신하며, Job List Run은 별도 실행 단계. Viewer는 별도 웹 UI로 Work/Knowledge·Recovery·Source Map 조회와 조건부 편집을 담당하고 운영 관리 읽기 화면은 후속 설계로 구분. 실제 호스트 실측 및 도구 식별자 확인은 별도.
 
 [통합 탑뷰·정본 책임·인계 계약](projects/COWORK-SKILL-DISCOVERY-20261112-001/COWORK_L1_INTEGRATED_TOPVIEW_r0001_20261115_KST.md)에서 단계·입력·승인·검증 경계를 확인한다. 아래 화살표는 **책임/전달 관계**이며 실제 자동 호출·설치·호스트 접속이 검증됐다는 뜻이 아니다.
 
