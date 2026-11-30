@@ -1,5 +1,14 @@
 # L1-WORKSPACE-RAG-20261111-001 — CURRENT
 
+## 2026-11-30 KST — Viewer 개발·유지보수 이관 준비
+
+- **상태:** G0 준비 / 이관 미확정. [통합 인계 r0002](L1_VIEWER_DEVELOPMENT_OWNERSHIP_TRANSITION_HANDOFF_r0002_20261130_KST.md) · [업무 GPT 인계](https://github.com/wonhwipark/L1Work/blob/main/handoffs/L1_VIEWER_DEVELOPMENT_OWNERSHIP_TRANSITION_HANDOFF_r0002_20261130_KST.md). 양쪽 main 게시 및 원격 본문 일치, Git blob 937b0cea38089b96ddcda17cd5b42e0bb4bb8394, 19286 bytes, SHA-256 `5a48ce4de5e33e4ec82ed0c1037601e0a4821f6571e62aebe5d1f9fc6279302d`.
+- r0001 원본 미확보로 합의 내용과 최신 Work 근거를 재구성한 r0002. 개발 정본·운영본 분리, 업무 GPT 전용 프로젝트, Qwen의 VIEWER_CONTEXT 갱신, 사용자 수동 전달, 기존 Skill Management 시범 검증 후 이관 판정. 기존 조사·리뷰 재사용, 병렬 수정 금지.
+- **미확인:** 실제 Linux 경로/활성본, 상세 설계 원문, Qwen 품질 및 회귀/브라우저 시험. 신규 Job/독립 리뷰/운영 변경 없음.
+- **NEXT_ONE_ACTION:** 업무 GPT가 인계 §1·§7을 읽고 기존 조사 결과를 재사용한 G0 읽기 전용 프롬프트 제공. 실제 근거 회신 전 코드 변경 금지.
+
+---
+
 ## 2026-11-30 KST — Source Map 추출 파일럿 r0005 독립 리뷰 반영 및 업무 GPT 인계
 
 - **판정:** 이전 r0004의 Windows 독립 리뷰 완료 및 영수증 일치. Claude 판정 `REVISE`(차단 2·주요 7·경미 5). r0005 설계는 14건을 반영해 §§2~8 수정·시험으로 연결했어요. 검토에 사용된 승인·요청 이력은 기존 RID에서 보존해요. [리뷰](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/b2fecbfcd53e10515bbb7add41dd8363d1611a6f/collab/reviews/REQ-L1-SOURCE-MAP-MD-CUTOVER-R1-20261129/REVIEW_RESULT_1.md) · [영수증](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/b2fecbfcd53e10515bbb7add41dd8363d1611a6f/collab/receipts/REQ-L1-SOURCE-MAP-MD-CUTOVER-R1-20261129/RECEIPT_1.md)
