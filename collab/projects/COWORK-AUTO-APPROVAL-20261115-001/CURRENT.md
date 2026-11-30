@@ -1,5 +1,14 @@
 # COWORK-AUTO-APPROVAL-20261115-001 — CURRENT
 
+## 2026-11-30 KST — 사용자 최종 결정: Claude 독립 리뷰·Telegram 알림까지만 자동화
+
+- **현행 목표:** 모바일 ChatGPT 협업 요청 → 기존 Windows Watcher/Claude Code 독립 리뷰 → GitHub 리뷰 결과·영수증 게시 → 기존 Telegram Notifier 완료 알림. 이후 사용자가 모바일 ChatGPT에 수동 판정을 요청하고, GPT가 해당 RID의 고정 리뷰 결과·영수증과 근거를 조회하여 판정·후속 조치한다. 리뷰 완료 알림은 최종 GPT 판정 완료를 뜻하지 않는다.
+- **사용자 결정:** Codex 연동·추가 개발·설치·격리 환경 구축·자동 판정 전환 중단. CODEX_LIVE=NOT_APPLIED / CODEX_INTEGRATION=DEFERRED_BY_USER. 기존 후보·G0~G6 결과·보안 차단 근거는 이력으로 보존. 추가 크레딧 확인 및 격리 방식 선택은 이번 운영의 선행 조건에서 제외. 아래 이전 Codex 전환 계획/NEXT는 이 결정으로 대체한다.
+- OpenAI API 자동 판정은 기존 OFF 상태 유지(Windows 결과의 변수 false 및 workflow source gate 근거). 유료 fallback·기존 불확실 claim의 재실행 금지. 기존 Claude 리뷰 승인·서명·READY·중복 방지 계약 유지. 이번 결정 기록 자체는 리뷰 실행·호스트 설정 변경 승인이 아니다.
+- **검증 경계:** Windows 결과상 Watcher/Notifier 실행 중이었으나 리뷰 완료 Telegram 전달의 최신 실제 E2E는 이번 GPT 작업에서 미확인. 기존 Notifier와 실제 완료/게시 재시도 완료 이벤트를 재사용하며, 신규 모델 호출이나 리뷰 재실행 없이 기존 기록으로 완료 알림 전달 여부를 확인할 것. 필요한 운영 수정은 입증된 gap과 별도 승인에 한정.
+- **보안:** 기존 호스트 점검에서 발견된 Codex 도구의 읽기 범위 문제는 미해결 이력으로 유지하며, 이 결정으로 보안 문제가 해결됐다고 판정하지 않는다. 호스트 ACL·계정·인증 정보 변경은 미실행.
+- **NEXT_ONE_ACTION:** 기존 리뷰 완료 알림 기록을 확인하고, 사용자의 모바일 수동 GPT 판정 요청 시 기존 RID의 결과를 회수한다. Codex/API 자동 판정은 시작하지 않는다.
+
 ## 2026-11-30 KST — Codex Plus 자동 최종 판정 Windows G0~G6: LIVE=BLOCKED_SECURITY (설치 안 함)
 
 - 결과: [CLAUDE_CODEX_PLUS_INTEGRATION_G0_G6_RESULT_FOR_GPT_r0001_20261130_KST.md](CLAUDE_CODEX_PLUS_INTEGRATION_G0_G6_RESULT_FOR_GPT_r0001_20261130_KST.md)
