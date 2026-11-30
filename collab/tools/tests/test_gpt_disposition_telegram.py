@@ -81,4 +81,24 @@ class TestTelegram(unittest.TestCase):
             with self.assertRaisesRegex(mod.Blocked,'DISPOSITION_NOT_FROM_THIS_RUN'):
                 mod.checked_disposition(RID,'token','123456789')
 
+
+    def test_request_scope_notification_chain_no_work_claim(self):
+        identity = {'request_id': RID, 'work_id': 'COWORK-TEST', 'claim_scope': 'REQUEST_ID',
+                    'package_sha256': 'a'*64, 'processing_key': 'key',
+                    'request_revision': '1', 'input_sha256': 'b'*64}
+        disposition = {**identity, 'schema': 'COWORK_GPT_DISPOSITION_V1',
+                       'verdict': 'ACCEPT', 'trust': 'APPROVAL_SIGNATURE_VERIFIED_AND_DOCUMENT_FIELDS_MATCHED',
+                       'claim_path': f'collab/reviews/{RID}/GPT_API_EXECUTION_CLAIM.json',
+                       'response_id': 'resp-123'}
+        claim = {**identity, 'schema': 'COWORK_GPT_API_CLAIM_V1',
+                 'state': 'CLAIMED_CALL_MAY_OCCUR_NO_AUTO_RETRY', 'github_run_id': '123456789'}
+        with patch.object(mod, 'get_json', side_effect=[(disposition,b'{}'),(claim,b'{}')]) as api:
+            self.assertEqual(mod.checked_disposition(RID,'token','123456789')[0], disposition)
+            self.assertEqual(api.call_count, 2)
+        for delta in ({'input_sha256':'c'*64},{'claim_scope':'OTHER'},{'github_run_id':'wrong'}):
+            with patch.object(mod,'get_json',side_effect=[(disposition,b'{}'),({**claim,**delta},b'{}')]):
+                with self.assertRaises(mod.Blocked):
+                    mod.checked_disposition(RID,'token','123456789')
+
+
 if __name__=='__main__':unittest.main()

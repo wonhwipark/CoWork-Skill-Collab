@@ -94,21 +94,38 @@ def checked_disposition(rid: str, token: str, run_id: str) -> tuple[dict, bytes]
             disposition.get('trust') == 'APPROVAL_SIGNATURE_VERIFIED_AND_DOCUMENT_FIELDS_MATCHED',
             'INVALID_DISPOSITION_FIELDS')
     claim_path = f'collab/reviews/{rid}/GPT_API_EXECUTION_CLAIM.json'
-    work_claim_path = f'collab/projects/{work_id}/ONE_CYCLE_CLAIM.json'
-    require(disposition.get('claim_path') == claim_path and
-            disposition.get('work_claim_path') == work_claim_path,
-            'DISPOSITION_CLAIM_PATH_MISMATCH')
+    require(disposition.get('claim_path') == claim_path, 'DISPOSITION_CLAIM_PATH_MISMATCH')
     claim, _ = get_json(claim_path, token)
-    work_claim, _ = get_json(work_claim_path, token)
     require(claim.get('schema') == 'COWORK_GPT_API_CLAIM_V1' and
             str(claim.get('github_run_id')) == run_id and
-            claim.get('request_id') == rid and claim.get('work_id') == work_id and
-            work_claim.get('schema') == 'COWORK_ONE_CYCLE_CLAIM_V1' and
-            work_claim.get('request_id') == rid and work_claim.get('work_id') == work_id,
+            claim.get('request_id') == rid and claim.get('work_id') == work_id,
             'DISPOSITION_NOT_FROM_THIS_RUN')
-    for key in ('package_sha256', 'processing_key', 'request_revision'):
-        require(str(disposition.get(key)) == str(claim.get(key)) == str(work_claim.get(key)),
+    scope = disposition.get('claim_scope')
+    require(scope == claim.get('claim_scope'), 'DISPOSITION_CLAIM_SCOPE_MISMATCH')
+    if scope == 'REQUEST_ID':
+        require('work_claim_path' not in disposition and 'work_claim_path' not in claim and
+                claim.get('state') == 'CLAIMED_CALL_MAY_OCCUR_NO_AUTO_RETRY',
+                'DISPOSITION_CLAIM_PATH_MISMATCH')
+        keys = ('package_sha256', 'processing_key', 'request_revision', 'input_sha256')
+        require(all(isinstance(disposition.get(key), str) and disposition[key] and
+                    disposition[key] == claim.get(key) for key in keys),
                 'DISPOSITION_CHAIN_MISMATCH')
+    elif scope is None:
+        # Preserve verification of existing V1 dispositions without any migration.
+        work_claim_path = f'collab/projects/{work_id}/ONE_CYCLE_CLAIM.json'
+        require(disposition.get('work_claim_path') == work_claim_path and
+                claim.get('work_claim_path') == work_claim_path,
+                'DISPOSITION_CLAIM_PATH_MISMATCH')
+        work_claim, _ = get_json(work_claim_path, token)
+        require(work_claim.get('schema') == 'COWORK_ONE_CYCLE_CLAIM_V1' and
+                work_claim.get('request_id') == rid and work_claim.get('work_id') == work_id,
+                'DISPOSITION_NOT_FROM_THIS_RUN')
+        for key in ('package_sha256', 'processing_key', 'request_revision'):
+            require(isinstance(disposition.get(key), str) and disposition[key] and
+                    disposition[key] == claim.get(key) == work_claim.get(key),
+                    'DISPOSITION_CHAIN_MISMATCH')
+    else:
+        raise Blocked('UNKNOWN_DISPOSITION_CLAIM_SCOPE')
     require(isinstance(disposition.get('response_id'), str) and len(disposition['response_id']) > 4,
             'MODEL_RECEIPT_MISSING')
     return disposition, raw

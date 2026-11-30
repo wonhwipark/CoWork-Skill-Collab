@@ -220,10 +220,11 @@ class BridgeTests(unittest.TestCase):
                          {'response_id': 'resp_x', 'usage': {'input_tokens': 17}, 'model': 'gpt-test'})) as model:
                     self.assertEqual(bridge.main(), 0)
                     model.assert_called_once()
-        self.assertEqual(len(writes), 3)
+        self.assertEqual(len(writes), 2)
+        self.assertNotIn('budget_upper_usd', writes[0][1])
         self.assertNotIn('budget_upper_usd', writes[1][1])
-        self.assertNotIn('budget_upper_usd', writes[2][1])
-        self.assertEqual(writes[2][1]['usage']['input_tokens'], 17)
+        self.assertEqual(writes[1][1]['usage']['input_tokens'], 17)
+        self.assertEqual(writes[0][1]['claim_scope'], 'REQUEST_ID')
 
     def test_symlink_zip_member_rejected(self):
         with tempfile.TemporaryDirectory() as td:
@@ -366,7 +367,7 @@ class BridgeTests(unittest.TestCase):
             'OPENAI_API_KEY': 'fake-api-key',
         }
 
-    def test_work_claim_is_first_write_before_one_model_call(self):
+    def test_request_claim_is_first_write_before_one_model_call(self):
         def github_get(method, repo, path, token, payload=None):
             return (200, {'private': False}) if path == '' else (404, {})
         evidence = {
@@ -389,12 +390,11 @@ class BridgeTests(unittest.TestCase):
                     self.assertEqual(bridge.main(), 0)
                     model.assert_called_once()
         self.assertEqual(writes, [
-            'collab/projects/WORK-001/ONE_CYCLE_CLAIM.json',
             'collab/reviews/REQ-TEST-R1/GPT_API_EXECUTION_CLAIM.json',
             'collab/reviews/REQ-TEST-R1/GPT_DISPOSITION.json',
         ])
 
-    def test_work_claim_failure_blocks_model_call(self):
+    def test_request_claim_failure_blocks_model_call(self):
         def github_get(method, repo, path, token, payload=None):
             return (200, {'private': False}) if path == '' else (404, {})
         evidence = {
@@ -409,6 +409,71 @@ class BridgeTests(unittest.TestCase):
                      patch.object(bridge, 'create_only', side_effect=bridge.Hold('OUTPUT_ALREADY_PRESENT_OR_UNREADABLE')), \
                      patch.object(bridge, 'call_once', side_effect=AssertionError('must not call model')):
                     self.assertEqual(bridge.main(), 2)
+
+
+    def test_legacy_claim_same_rid_blocks_orphan_and_different_rid_passes(self):
+        old = {'schema': 'COWORK_ONE_CYCLE_CLAIM_V1', 'work_id': 'WORK-001',
+               'request_id': 'REQ-TEST-R1', 'request_revision': '1',
+               'package_sha256': 'a' * 64, 'processing_key': 'old-key',
+               'state': 'ONE_REVIEW_CYCLE_CLAIMED_NO_AUTO_REVIEW'}
+        record = {'encoding': 'base64',
+                  'content': base64.b64encode(json.dumps(old).encode()).decode()}
+        with patch.object(bridge, 'github_json', return_value=(200, record)) as api:
+            with self.assertRaisesRegex(bridge.Hold, 'LEGACY_SAME_REQUEST_RESERVED_NO_RETRY'):
+                bridge.legacy_work_claim_check('repo', 'WORK-001', 'REQ-TEST-R1', 'token')
+            bridge.legacy_work_claim_check('repo', 'WORK-001', 'REQ-TEST-R2', 'token')
+            self.assertEqual(api.call_count, 2)
+            self.assertTrue(all(c.args[0] == 'GET' for c in api.call_args_list))
+
+    def test_legacy_claim_invalid_is_fail_closed(self):
+        with patch.object(bridge, 'github_json', return_value=(200, {'encoding': 'base64', 'content': '!!!!'})):
+            with self.assertRaisesRegex(bridge.Hold, 'LEGACY_WORK_CLAIM_UNVERIFIED'):
+                bridge.legacy_work_claim_check('repo', 'WORK-001', 'REQ-TEST-R2', 'token')
+
+    def test_429_safe_classification_and_close(self):
+        import urllib.error
+        for code, expected in [('insufficient_quota', 'API_ERROR_CODE_INSUFFICIENT_QUOTA'),
+                               ('rate_limit_exceeded', 'API_ERROR_CODE_RATE_LIMIT_EXCEEDED'),
+                               ('secret-test', 'HTTP_STATUS_429')]:
+            body = io.BytesIO(json.dumps({'error': {'code': code, 'message': 'secret-body'}}).encode())
+            err = urllib.error.HTTPError('https://example.invalid', 429, 'secret', {}, body)
+            reason = bridge.safe_model_http_reason(err)
+            self.assertIn(expected, reason)
+            self.assertNotIn('secret', reason)
+            self.assertTrue(body.closed)
+
+    def test_two_distinct_requests_same_work_claim_once_each(self):
+        records, calls = {}, []
+        old = {'schema': 'COWORK_ONE_CYCLE_CLAIM_V1', 'work_id': 'WORK-001',
+               'request_id': 'REQ-TEST-R0', 'request_revision': '1',
+               'package_sha256': 'a' * 64, 'processing_key': 'old-key',
+               'state': 'ONE_REVIEW_CYCLE_CLAIMED_NO_AUTO_REVIEW'}
+        def api(method, repo, path, token, payload=None):
+            if path == '': return 200, {'private': False}
+            if path.endswith('/ONE_CYCLE_CLAIM.json'):
+                return 200, {'encoding': 'base64', 'content': base64.b64encode(json.dumps(old).encode()).decode()}
+            return (200, {}) if path.removeprefix('contents/') in records else (404, {})
+        def write(repo, rel, token, obj, message):
+            self.assertNotIn(rel, records)
+            records[rel] = obj
+        def call(model, key, msg):
+            calls.append(msg)
+            return ({'verdict': 'ACCEPT', 'summary': 'ok', 'findings': [], 'limitations': [], 'next_action': 'stop'},
+                    {'response_id': 'resp_x', 'usage': {}, 'model': 'gpt-test'})
+        def evidence(root, rid, repo, pk):
+            return {'input': rid, 'work_id': 'WORK-001', 'request_revision': '1',
+                    'package_sha256': 'f' * 64, 'input_sha256': 'e' * 64, 'processing_key': rid}
+        with patch.dict(os.environ, self._one_cycle_live_mocks(), clear=True), \
+             patch.object(bridge, 'github_json', side_effect=api), \
+             patch.object(bridge, 'preflight', side_effect=evidence), \
+             patch.object(bridge, 'create_only', side_effect=write), \
+             patch.object(bridge, 'call_once', side_effect=call):
+            for rid, status in [('REQ-TEST-R1', 0), ('REQ-TEST-R2', 0), ('REQ-TEST-R1', 2), ('REQ-TEST-R0', 2)]:
+                with patch.object(sys, 'argv', ['bridge', '--request-id', rid]):
+                    self.assertEqual(bridge.main(), status)
+        self.assertEqual(calls, ['REQ-TEST-R1', 'REQ-TEST-R2'])
+        self.assertEqual(len(records), 4)
+        self.assertFalse(any('ONE_CYCLE_CLAIM' in path for path in records))
 
 
 if __name__ == '__main__':
