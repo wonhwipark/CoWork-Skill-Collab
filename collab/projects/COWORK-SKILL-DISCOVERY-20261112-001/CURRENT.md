@@ -1,5 +1,12 @@
 # COWORK-SKILL-DISCOVERY-20261112-001 — CURRENT
 
+## 2026-12-01 KST — 아키텍처 참조 Windows 읽기 전용 G0 완료
+
+- 결과: [CLAUDE_ARCHITECTURE_CONTEXT_G0_RESULT_FOR_GPT_r0001_20261201_KST.md](CLAUDE_ARCHITECTURE_CONTEXT_G0_RESULT_FOR_GPT_r0001_20261201_KST.md)
+- 설치 watcher 27파일 = v0.2.35. knowledge hash·서명 결속·경로 제한은 fail-closed PASS. FAIL: 제출 도구의 원본 manifest 대조 부재, 대소문자 충돌 항목 수용, 예약 폴더 게시 전 미검사, 리뷰 모델 미고정, auto-memory 격리 미강제(현재 메모리 파일 0).
+- 최소 범위: 게시자 게이트 보강(watcher 불변). watcher 보강(모델 고정, 자식 auto-memory 차단, knowledge 문구)은 별도 승인 후보. 모델·리뷰·READY·설정·설치 변경 0. G1~G3 NOT_RUN.
+- **NEXT_ONE_ACTION:** GPT가 결과의 A 범위와 B1~B3 채택 여부를 판정.
+
 ## 2026-12-01 KST — 운영 아키텍처 기반 리뷰 R1 판정 반영
 
 - [GPT 판정](GPT_ARCHITECTURE_CONTEXT_REVIEW_DISPOSITION_r0001_20261201_KST.md) ACCEPT_WITH_CORRECTIONS; [R1](../../reviews/REQ-COWORK-ARCH-CONTEXT-REVIEW-R1-20261130/REVIEW_RESULT_1.md) COMPLETED, receipt ok=true watcher v0.2.35. HTML 원본 동봉 방식 채택, 대화형 import 분리, 실행 시 main 조회 제외/파생 MD 보류.
