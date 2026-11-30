@@ -1,5 +1,15 @@
 # L1-WORKSPACE-RAG-20261111-001 — CURRENT
 
+## 2026-12-01 KST — Recovery 자율 실행·로컬 수정 r0011 마이크로 인계 초안 / R2 정식 제출
+
+- **설계 후보:** [r0011 초안](L1_CHANNEL_RECOVERY_AUTONOMOUS_FIX_PIPELINE_MICRO_DESIGN_HANDOFF_r0011_20261201_KST.md) commit `dce2fc479fc644731837ee349ceb0ded618fa975`, blob `6be384e865019f95d468c218a741322a9527e4c3`, 43,980 bytes / SHA-256 `820afe079cfb58c00fd7b6b3c882d05c1da2e542cf0d602ada92adbc6533a820`. R1 18건을 44개 상태 전이, 외부 정책/결정형 gate, source/build digest, 독립 맥락 의미 검토, Fix Unit, Map/P0/예산, 검증 수준, 양성 E2E 및 30개 시험에 매핑. [내부 자체 점검](RECOVERY_R0011_INTERNAL_MICRO_DESIGN_CHECK_r0001_20261201_KST.md) 문서·간이 참조 로직 24 PASS, 실제 실행/구현 시험 NOT_RUN.
+- **정식 요청:** [REQUEST](../../requests/REQ-L1-CHANNEL-RECOVERY-AUTONOMOUS-FIX-R2-20261201/REQUEST.md) · [SOURCE_PIN](../../requests/REQ-L1-CHANNEL-RECOVERY-AUTONOMOUS-FIX-R2-20261201/SOURCE_PIN.json) · [ZIP](../../packages/l1_channel_recovery_autonomous_fix_r0011_1201_REVIEW_INPUT.zip). A `75a0e69775254e614a6aa3107b6f96e1d146c26d`, B `136e2e37dbdcf7afec691ad2b09035a0e511d987`, ZIP 252,527 bytes / SHA-256 `9dbb6795d21ed13304056ac48dc8b0b708c47df884347ce96d98cdfb4d077999`. 12 entries(고정 원본 10), CRC/경로/manifest/architecture 정본·미러/A/B 원격 바이트 일치 PASS. 표준 Python 제출기 직접 실행 대신 동등 API 검사. 제출 호출 수 제한 이후 B 이미 게시 확인, 재게시 없이 기존 A/B 검증.
+- **상태:** SUBMITTED_AWAITING_PROTECTED_SIGNER, HOST_ACK=UNKNOWN. 최종 원격 snapshot에서 승인/READY/dispatch/결과/영수증 미확인. 이전 R1의 l1-channel-recovery SCOPE 미위임 기록 존재, 이번 요청의 보호 정책 실제 적용은 미확인. 동일 RID 보호 일회성 승인 경로 사용, 권한 확대/임의 서명/재제출 금지.
+- **범위:** 최종 L1Work 인계 및 아키텍처 정본 개정은 R2/GPT 판정 이후; 현재 r0008 유지. 코드/호스트/스킬 설치/운영/제품 수정/Job 변경 없음. 읽기 전용 G0 가능.
+- **NEXT_ONE_ACTION:** 동일 R2 승인·결과·영수증 회수, 18건 closure 및 신규 지적을 GPT 판정 후 최종 업무 인계 여부 결정.
+
+---
+
 ## 2026-12-01 KST — Recovery r0010 독립 리뷰 완료 및 GPT 판정 CHANGES_REQUIRED
 
 - **현재 상태:** INDEPENDENT_REVIEW=COMPLETED / GPT_MANUAL_DISPOSITION=ACCEPT_REVIEW_CHANGES_REQUIRED / FINAL_HANDOFF=HOLD / LOCAL_FIX=HOLD. [GPT 판정 및 18건 반영 매핑](GPT_RECOVERY_AUTONOMOUS_FIX_R0010_R1_DISPOSITION_r0001_20261201_KST.md) · [리뷰](../../reviews/REQ-L1-CHANNEL-RECOVERY-AUTONOMOUS-FIX-R1-20261201/REVIEW_RESULT_1.md) · [영수증](../../receipts/REQ-L1-CHANNEL-RECOVERY-AUTONOMOUS-FIX-R1-20261201/RECEIPT_1.md). 기존 SCOPE 대기 기록은 이 완료 상태로 해소. 결과 4 BLOCKING/9 MAJOR/5 MINOR 수용.
