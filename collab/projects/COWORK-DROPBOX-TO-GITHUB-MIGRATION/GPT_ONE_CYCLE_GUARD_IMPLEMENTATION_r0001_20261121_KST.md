@@ -1,4 +1,7 @@
 # CoWork 1사이클 제한 — GitHub Actions GPT 판정 게이트 구현 결과
+
+> **2026-11-30 현행 정정:** 사용자의 별도 명시 지시로 발생한 서로 다른 독립 리뷰를 같은 Work라는 이유로 차단하지 않는다. GPT Runner에서 신규 예약은 요청 ID별 1회, 동일 RID의 모든 revision과 legacy 동일 RID 예약·UNCERTAIN은 보존·재실행 금지. 기존 Work Claim을 삭제하거나 재기록하지 않는다. 아래 문서는 당시 이력이며 현행 런타임/실행 판정은 [실제 결과](../COWORK-AUTO-APPROVAL-20261115-001/GPT_RUNNER_REQUEST_SCOPE_AND_429_RECOVERY_RESULT_r0001_20261130_KST.md)를 우선한다.
+
 2026-11-21 KST · 기존 Issue #2 및 COWORK-DROPBOX-TO-GITHUB-MIGRATION Work
 
 ## 사용자 확정 정의

@@ -1,5 +1,15 @@
 # COWORK-AUTO-APPROVAL-20261115-001 — CURRENT
 
+## 2026-11-30 KST — GPT Runner Work 잠금 결함 수정·실사용 429 재확인·실패 Telegram PASS
+
+- **현재:** RUNNER_REQUEST_SCOPE=PASS_HOSTED, OFFLINE_TEST=47_PASS, GPT_API_E2E=BLOCKED_HTTP_429, FAILURE_TELEGRAM=PASS, SUCCESS_DISPOSITION/TELEGRAM=NOT_RUN. [상세 결과·실제 해시·정산](GPT_RUNNER_REQUEST_SCOPE_AND_429_RECOVERY_RESULT_r0001_20261130_KST.md).
+- **직접 근거:** 과거 Qwen Run 45434986752=HTTP 429, Recovery/Viewer/MD Cutover 영수증 Run에서 OUTPUT_ALREADY_PRESENT_OR_UNREADABLE 반복. Work ONE_CYCLE_CLAIM의 타 RID 차단 수정. 70235c8c8a33 및 5269d201b1fd에 GPT/Telegram 요청별 Claim·receipt 대기·명시 owner 단일 RID 복구·실패 알림 게시. 실제 회귀 [46327045390](https://github.com/wonhwipark/CoWork-Skill-Collab/actions/runs/46327045390) 47 PASS.
+- **실사용:** 최신 완료 Source Map MD Cutover R1을 대상으로 기존 완료 리뷰 자동 판정만 1회 실행. [46327151732](https://github.com/wonhwipark/CoWork-Skill-Collab/actions/runs/46327151732): 새 요청별 claim·서명/입력 preflight 및 API 호출 도달, HTTP 429, GPT 결과 없음. 기존 활성화 API/Telegram true 로그 확인, 실패 알림 실제 전송/원격 영수증 PASS. 기존 Work/실행 claim 보존, Claude 재리뷰 0, 이번 GPT POST 시도 1/성공 0/usage·과금 UNKNOWN, 이후 추가 호출 0. Recovery R1 Claude 완료 사실은 과거 접수 보류를 대체.
+- **경계:** 사용자 최신 요청에 따라 별도 승인된 RID마다 1 Claude + 1 GPT, 동일 RID/불확실 실행 재호출 금지. 과거 Work 단위 영속 잠금은 현행 GPT Runner gate 아님. Windows/정책·키·스위치 변경 0; 독립 코드 리뷰 NOT_RUN, 정상 GPT 성공 E2E 미완료.
+- **NEXT_ONE_ACTION:** 실제 OpenAI API 계정의 429 원인(조직/프로젝트 quota·billing·rate/model limit) 해소 후 기존 claim 없는 유효 최신 리뷰 하나의 성공 E2E. Qwen/MD Cutover/기존 불확실 claim은 재호출 금지.
+
+---
+
 ## 2026-11-25 KST — Recovery R1 독립 리뷰 접수 보류: GPT 원인 분석·진단 보완, Windows 확인 대기
 
 - **현재 상태:** R1=SUBMITTED_AWAITING_PROTECTED_SIGNER, HOST_ACK=UNKNOWN, HOST_DIAG=BLOCKED_HOST_ACCESS, INDEPENDENT_REVIEW=NOT_CONFIRMED. [정산/실행 인계](WINDOWS_RECOVERY_R1_APPROVAL_AND_NOTIFICATION_CLOSEOUT_r0001_20261125_KST.md). 원격 REQUEST/PIN 존재, APPROVAL_SIG/READY/REVIEW_INTENT/dispatch/review/receipt 미존재. 원격 부재만으로 호스트 실행 0 확정 금지.

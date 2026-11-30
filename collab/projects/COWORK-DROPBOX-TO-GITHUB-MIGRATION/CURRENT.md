@@ -1,5 +1,12 @@
 # COWORK-DROPBOX-TO-GITHUB-MIGRATION — 현재 상태
 
+## 2026-11-30 KST — GPT 후속 판정 Runner 요청별 잠금 전환
+
+- **현행:** [자동 승인 Work의 정본 결과](../COWORK-AUTO-APPROVAL-20261115-001/GPT_RUNNER_REQUEST_SCOPE_AND_429_RECOVERY_RESULT_r0001_20261130_KST.md). 기존 Work 전체 1회 잠금은 별도 사용자 지시를 받은 다른 독립 리뷰까지 차단했으므로 GPT Runner에서 요청 ID당 1회로 변경. 기존 claim은 불변 보존. 실제 CI 47 PASS; 실사용 GPT POST HTTP 429, 실패 Telegram 실제 전송 PASS, GPT 성공 판정은 미완료. API/Telegram true 로그 확인.
+- **Windows provider/Watcher 변경 없음.** 과거 2026-11-21의 Work 단위 제한 문구는 당시 구현 이력. 실제 Runner 및 다음 조치는 위 자동 승인 Work 정본을 따른다.
+
+---
+
 ## 2026-11-24 KST — v0.2.35 운영 전환 완료 (감시기 Running, 사후검증 PASS)
 
 - **결과:** [CLAUDE_V032_CORRECTIONS_ONE_SHOT_RESULT_FOR_GPT_20261122.md](CLAUDE_V032_CORRECTIONS_ONE_SHOT_RESULT_FOR_GPT_20261122.md) §20 (commit `75914eaf0215`).
