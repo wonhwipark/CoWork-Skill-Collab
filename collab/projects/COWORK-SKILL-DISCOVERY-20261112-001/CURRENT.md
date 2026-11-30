@@ -1,5 +1,15 @@
 # COWORK-SKILL-DISCOVERY-20261112-001 — CURRENT
 
+## 2026-12-01 KST — 사용자 개입 최소화 및 G1 연속 수행 전환
+
+- G0 판정 ACCEPT_WITH_CORRECTIONS: A1~A6 채택, B1~B3 개발 후보로 채택(B1 정확한 모델 선택 및 LIVE는 별도 승인), B4 후속. F6 출처 원본 manifest 필수/생성 자료 구분/미확인 차단. API 직접 경로 동일 검사 필수, NOT_RUN으로 게시 허용 금지.
+- [AGENTS.md 공통 연속 수행 규칙](../../../AGENTS.md) 및 CONTEXT_BRIEF r0023: 승인 범위 내 구현·시험·실패 수정·게시·CURRENT·인계 연속 수행, 단계별 반복 승인 생략. 11-18 일률적 다음 조치 질문 규칙 대체.
+- [G1-A/G1-B 통합 One-shot](ARCHITECTURE_REVIEW_G1_CONTINUOUS_IMPLEMENTATION_ONESHOT_r0001_20261201_KST.md) 게시. G1-A 제출 검사 및 회귀와 G1-B 개발 후보/fixture까지 한 번의 전달로 실행; 운영 설치/설정/신규 모델·독립 리뷰/READY는 제외. 기존 v0.2.35 및 완료 RID 불변.
+- 상태: CONTINUOUS_POLICY_DOCUMENTED / G0_COMPLETE / G1_ONESHOT_POSTED / G1_IMPLEMENTATION_NOT_RUN / LIVE_UNCHANGED / G2_G3_NOT_RUN. 문서 게시로 호스트 실행을 주장하지 않음.
+- NEXT_ONE_ACTION: Windows 대화형 Claude Code에 통합 One-shot 한 번 전달. 직접 호스트 실행 연결은 미확인/사용 불가. A/B 후보 결과와 실제 남은 승인 사항을 통합 회수.
+
+---
+
 ## 2026-12-01 KST — 아키텍처 참조 Windows 읽기 전용 G0 완료
 
 - 결과: [CLAUDE_ARCHITECTURE_CONTEXT_G0_RESULT_FOR_GPT_r0001_20261201_KST.md](CLAUDE_ARCHITECTURE_CONTEXT_G0_RESULT_FOR_GPT_r0001_20261201_KST.md)
