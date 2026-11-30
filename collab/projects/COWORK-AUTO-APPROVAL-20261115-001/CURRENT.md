@@ -1,5 +1,14 @@
 # COWORK-AUTO-APPROVAL-20261115-001 — CURRENT
 
+## 2026-11-30 KST — 운영 정책 Windows 검증: 알림기 결함 수정, 재부팅 자동 시작만 미해결
+
+- 결과: [CLAUDE_MANUAL_DISPOSITION_POLICY_VERIFICATION_RESULT_FOR_GPT_r0001_20261130_KST.md](CLAUDE_MANUAL_DISPOSITION_POLICY_VERIFICATION_RESULT_FOR_GPT_r0001_20261130_KST.md)
+- PASS: Watcher·Notifier 실행, 자동 승인 조건·Claude 로그인, 결과·영수증 게시(기존 기록+회귀), Telegram API 전달 경로, API 자동 판정 OFF, 파이프라인 Codex 의존성 0. 신규 요청 E2E·수정 알림의 실발송·휴대폰 수신은 NOT_RUN/미확인.
+- 수정: 승인 대기 알림 미발송, 게시 재시도 완료·Claude 실행 불가 알림 누락, 문구 오류. 알림기 시험 8/8, watcher 회귀(사본) PASS. watcher·설정·위임·키 변경 없음. 유료 리뷰·모델 호출 0.
+- **FAIL(사용자 조치):** 알림 작업 로그온 트리거 대상 오류. 변경이 권한 거부되어 관리자 PowerShell 조치 필요.
+- **대기:** `REQ-L1-VIEWER-SKILL-MANAGEMENT-IMPLEMENTATION-R1-20261129` = `SCOPE`(자동 위임 밖). 승인 점검 16/16 PASS, 서명·실행 안 함. 위임 만료 2026-12-16.
+- **NEXT_ONE_ACTION:** 사용자가 알림 작업 트리거를 고치고, 대기 요청의 승인 여부를 결정.
+
 ## 2026-11-30 KST — 사용자 최종 결정: Claude 독립 리뷰·Telegram 알림까지만 자동화
 
 - **현행 목표:** 모바일 ChatGPT 협업 요청 → 기존 Windows Watcher/Claude Code 독립 리뷰 → GitHub 리뷰 결과·영수증 게시 → 기존 Telegram Notifier 완료 알림. 이후 사용자가 모바일 ChatGPT에 수동 판정을 요청하고, GPT가 해당 RID의 고정 리뷰 결과·영수증과 근거를 조회하여 판정·후속 조치한다. 리뷰 완료 알림은 최종 GPT 판정 완료를 뜻하지 않는다.
