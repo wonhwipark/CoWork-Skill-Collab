@@ -1,5 +1,14 @@
 # COWORK-SKILL-DISCOVERY-20261112-001 — CURRENT
 
+## 2026-12-01 KST — 운영 아키텍처 기반 리뷰 R1 판정 반영
+
+- [GPT 판정](GPT_ARCHITECTURE_CONTEXT_REVIEW_DISPOSITION_r0001_20261201_KST.md) ACCEPT_WITH_CORRECTIONS; [R1](../../reviews/REQ-COWORK-ARCH-CONTEXT-REVIEW-R1-20261130/REVIEW_RESULT_1.md) COMPLETED, receipt ok=true watcher v0.2.35. HTML 원본 동봉 방식 채택, 대화형 import 분리, 실행 시 main 조회 제외/파생 MD 보류.
+- HTML r0004 기본 Manual/선택 Automation·이력/정본 구분, 공통 리뷰 계약 r0012 AR01~10·고정 출처·누락·결과 기록 반영. CoWork 정본/knowledge 미러/L1Work handoffs 동일 blob f66fd8117bfb03185ab6b4cc1bc640b4eee0fd39. 기존 watcher·signer·READY·Telegram·완료 RID 불변.
+- 상태: DOCUMENT_RULES_UPDATED / HOST_G0=NOT_RUN / SUBMITTER_MANIFEST_ENFORCEMENT=GAP_PENDING_G0_AND_REGRESSION / QUALITY_AB=NOT_RUN. 문서 게시와 런타임 적용·품질 효과를 구분.
+- NEXT_ONE_ACTION: [Windows 읽기 전용 G0 인계](WINDOWS_ARCHITECTURE_REVIEW_CONTEXT_G0_HANDOFF_r0001_20261201_KST.md). 유료 모델·재리뷰·운영 변경 금지. 이후 모델 없는 fixture 및 향후 승인된 신규 리뷰 검증.
+
+---
+
 ## 2026-11-24 KST — 새 GPT 창 Work 라우팅·대용량 CURRENT·PUBLIC 정합화 적용
 
 - **사용자 평가 수용:** [평가서 반영·변경/시험/미검증 결과](NEW_CHAT_ROUTING_AND_CURRENT_BOUNDED_FIX_RESULT_r0001_20261124_KST.md). 기존 Work에서 보완; 새 스킬/원장/ZIP·REQUEST/READY·유료 리뷰/운영 호스트 변경 없음.
