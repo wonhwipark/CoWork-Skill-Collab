@@ -1,10 +1,10 @@
 # CoWork 공통 맥락 브리프
 
-- 개정: r0021 / 2026-11-30 KST. Viewer의 독립 분석·운영 관리 책임 경계 연결. 업무 GPT 접근 경계 및 스킬 운영 아키텍처 연결 정정. 자연어 협업 Claude 독립 리뷰 진입과 접수 이후 상태 회수 경로 정리. 운영 상태는 각 CURRENT/영수증에서 재확인.
+- 개정: r0022 / 2026-12-01 KST. R1 아키텍처 참조 판정 반영. Viewer의 독립 분석·운영 관리 책임 경계 연결. 업무 GPT 접근 경계 및 스킬 운영 아키텍처 연결 정정. 자연어 협업 Claude 독립 리뷰 진입과 접수 이후 상태 회수 경로 정리. 운영 상태는 각 CURRENT/영수증에서 재확인.
 - 저장소: **GitHub PUBLIC** `wonhwipark/CoWork-Skill-Collab`, branch `main` (2026-11-21 실제 visibility 조회). 기존 PRIVATE 경로·문구는 당시 이력. 회사 제한 자료·키/토큰의 신규 게시 허용이 아님.
 - 역할: 협업·L1 지식·관리 스킬의 **고정 지도**. 진행 상태·최신 버전·리뷰 결과·승인 대기·source blob을 복사하지 않는다.
 - 읽기: **이 지도 → 요청 목적에 맞는 CURRENT → 필요한 근거·계약·스킬 원문**. 현재 상태는 실행할 때 해당 정본을 조회한다.
-- **세션 로딩:** Windows Claude Code는 CoWork 저장소에서 시작 시 루트 [`CLAUDE.md`](../CLAUDE.md)를 통해 `AGENTS.md`·이 브리프를 프로젝트 맥락으로 import할 수 있다. GPT는 CoWork 프로젝트 지침에 따른 요청 시 조회다. **Claude의 실제 호스트 로딩·GitHub 최신 정보 자동 조회 및 GPT의 무요청 선조회는 각각 별도 검증/제약**으로 구분한다.
+- **세션 로딩:** Windows Claude Code는 CoWork 저장소에서 시작 시 루트 [`CLAUDE.md`](../CLAUDE.md)를 통해 `AGENTS.md`·이 브리프를 프로젝트 맥락으로 import할 수 있다. 이 import는 대화형 세션 전용이며 watcher 자동 리뷰 맥락 전달을 뜻하지 않는다(R1 직접 관찰). 독립 리뷰는 관련 있는 경우 제출 시점 고정 ZIP의 HTML 원본을 참고 데이터로 제공한다. [공통 계약](ops/CONTRACTS/PRE_READY_SOURCE_PIN_PREFLIGHT_V1.md). GPT는 CoWork 프로젝트 지침에 따른 요청 시 조회다. **Claude의 실제 호스트 로딩·GitHub 최신 정보 자동 조회 및 GPT의 무요청 선조회는 각각 별도 검증/제약**으로 구분한다.
 - **GPT 공통 투두:** [전체 개선 후보·GPT 검토 의견](GPT_TODO.md). 후보 조회·정리·작업 연결은 이 목록에서 관리하고, 실행 진행은 관련 CURRENT에서 확인한다.
 
 - **가시성·게시 게이트:** 저장소의 실제 `visibility`를 GitHub 저장소 속성/API에서 읽어 확인한다(2026-11-24 현재 `PUBLIC`). 프로젝트 지침 r0002의 `PRIVATE` 문구는 최신 공개 운영 사실과 충돌하며 GitHub 문서 게시만으로 ChatGPT 프로젝트 설정이 바뀌지 않는다. **PUBLIC 유지 ≠ 모든 문서/키/회사 제한 자료 게시 허가**. 현재 사용자 승인된 비민감 코드·문서 변경만 게시, 유료 리뷰·Windows LIVE·호스트 실행은 각 별도 승인/실행 게이트를 준수한다.
@@ -26,7 +26,7 @@
 
 ## 0. 협업 → 업무·지식 → 피드백 전체 흐름
 
-- **통합 아키텍처 HTML (사용자 확인 운영 구조 및 Viewer 코드 근거):** [CoWork 정본](projects/COWORK-SKILL-DISCOVERY-20261112-001/CoWork_L1_Integrated_Architecture_20261125_KST.html) · [L1Work handoffs 동일본](https://github.com/wonhwipark/L1Work/blob/main/handoffs/CoWork_L1_Integrated_Architecture_20261125_KST.html). 업무 GPT는 handoffs MD 읽기 및 텍스트 프롬프트 작성/판정만 가능하며 Linux 폴더·MCP 직접 접근 불가. 사용자 수동 전달 → Qwen 로컬 실행. Skill Updater는 Linux Cron 3시간 주기 또는 모바일 Agent → Linux MCP → Run Skill Updater 단발 호출로 갱신하며, Job List Run은 별도 실행 단계. Viewer는 별도 웹 UI로 Work/Knowledge·Recovery·Source Map 조회와 조건부 편집을 담당하고 운영 관리 읽기 화면은 후속 설계로 구분. 실제 호스트 실측 및 도구 식별자 확인은 별도.
+- **통합 아키텍처 HTML (사용자 확인 운영 구조 및 Viewer 코드 근거):** [CoWork 정본](projects/COWORK-SKILL-DISCOVERY-20261112-001/CoWork_L1_Integrated_Architecture_20261125_KST.html) · [L1Work handoffs 전달 미러](https://github.com/wonhwipark/L1Work/blob/main/handoffs/CoWork_L1_Integrated_Architecture_20261125_KST.html). 업무 GPT는 handoffs MD 읽기 및 텍스트 프롬프트 작성/판정만 가능하며 Linux 폴더·MCP 직접 접근 불가. 사용자 수동 전달 → Qwen 로컬 실행이 기본 Manual. Job-list는 선택 Automation. 파일명의 20261125는 최초 작성일이며 헤더 revision을 확인한다. CoWork knowledge 사본은 정본 선택 대상이 아니다. Skill Updater는 Linux Cron 3시간 주기 또는 모바일 Agent → Linux MCP → Run Skill Updater 단발 호출로 갱신하며, Job List Run은 별도 실행 단계. Viewer는 별도 웹 UI로 Work/Knowledge·Recovery·Source Map 조회와 조건부 편집을 담당하고 운영 관리 읽기 화면은 후속 설계로 구분. 실제 호스트 실측 및 도구 식별자 확인은 별도.
 
 [통합 탑뷰·정본 책임·인계 계약](projects/COWORK-SKILL-DISCOVERY-20261112-001/COWORK_L1_INTEGRATED_TOPVIEW_r0001_20261115_KST.md)에서 단계·입력·승인·검증 경계를 확인한다. 아래 화살표는 **책임/전달 관계**이며 실제 자동 호출·설치·호스트 접속이 검증됐다는 뜻이 아니다.
 
