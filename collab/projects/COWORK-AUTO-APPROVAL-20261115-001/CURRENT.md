@@ -1,5 +1,13 @@
 # COWORK-AUTO-APPROVAL-20261115-001 — CURRENT
 
+## 2026-11-30 KST — Codex Plus 자동 최종 판정 Windows G0~G6: LIVE=BLOCKED_SECURITY (설치 안 함)
+
+- 결과: [CLAUDE_CODEX_PLUS_INTEGRATION_G0_G6_RESULT_FOR_GPT_r0001_20261130_KST.md](CLAUDE_CODEX_PLUS_INTEGRATION_G0_G6_RESULT_FOR_GPT_r0001_20261130_KST.md)
+- G0 PASS(백업·복원 검증, `COWORK_GPT_API_ENABLED=false` readback, 진행 중 run 0) / G1 CLI 0.165.0·ChatGPT 로그인 확인, 포함 사용량 전용 설정 NOT_VERIFIED / G2 **BLOCKED_SECURITY**: Windows 샌드박스가 작업 폴더 밖 읽기를 막지 못하고 읽기 제한 프로필은 실행 거부(합성 파일 시험).
+- G3·G4 후보만(설치·adapter·Notifier 분기 미구현). 회귀 57/57, 후보 19/19, 실제 preflight 4/4 PASS. 실제 Codex 실행·E2E·독립 리뷰 NOT_RUN. 모델·API 호출 0.
+- 현행: Claude watcher 유지 + 모바일 수동 GPT 판정. API 자동 판정 재활성화 금지.
+- **다음 행동:** 계정 소유자의 추가 크레딧·자동 구매 설정 확인, 격리 방식 선택(전용 OS 계정 / 격리 VM·컨테이너 / 수동 유지).
+
 ## 2026-11-30 KST — 별도 API 과금 없는 Codex Plus 후속 판정 전환
 
 - **사용자 결정:** 기존 모바일 ChatGPT → Claude 독립 리뷰 → Windows Codex Plus 최종 판정 → Telegram. 별도 API 결제/유료 fallback 0; 구독 포함 사용량 소진 시 HOLD. 기존 API 429 경로 재사용하지 않음.
