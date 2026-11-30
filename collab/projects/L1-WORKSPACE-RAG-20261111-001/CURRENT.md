@@ -1,5 +1,15 @@
 # L1-WORKSPACE-RAG-20261111-001 — CURRENT
 
+## 2026-12-01 KST — Recovery r0012 정식 독립 리뷰 R3 제출
+
+- **대상:** [r0012 갱신 설계](L1_CHANNEL_RECOVERY_AUTONOMOUS_FIX_PIPELINE_MICRO_DESIGN_HANDOFF_r0012_20261201_KST.md), 원본 commit `7cbd3b12b6b77c721d5ed2143287c37f6ed52fc3`, blob `735b7e9135220b136baa0d271d3e4ad70ed0b076`. 세 실행 모드, 최초 사례 Recovery Point 탐색·역추적/복귀 검증, RecoveryRule/SearchRule 분리, V2.5/Unit 정적 검증, 제품 빌드·동작·회귀·통합·E2E 사용자 수행 경계. 기존 r0011 보존 계약 및 R1 18건 포함 단일 독립 정적 설계 검토.
+- **정식 요청:** [REQUEST](../../requests/REQ-L1-CHANNEL-RECOVERY-AUTONOMOUS-FIX-R3-20261201/REQUEST.md) · [SOURCE_PIN](../../requests/REQ-L1-CHANNEL-RECOVERY-AUTONOMOUS-FIX-R3-20261201/SOURCE_PIN.json) · [ZIP](../../packages/l1_channel_recovery_autonomous_fix_r0012_1201_REVIEW_INPUT.zip). Commit A `67e780a8b5572b4a368fcb5b1eb93026a465fd6b`, B `fd5ba2ee712521d91f1b5fc3896f2453fb692ecf`. ZIP 280,210 bytes / SHA-256 `bb87e5d06313416c5ee6ed1ec7674c615e50cb9c2e62ff34666856f689bb9467`. 13 entries(고정 원본 11), ZIP CRC/경로/manifest digest, 정본 architecture r0004 원격 원본·미러 일치, A/B 바이트/고정 PIN/원격 readback PASS. 표준 Python 제출기 대신 동등 GitHub API 검증.
+- **상태:** SUBMITTED_AWAITING_PROTECTED_SIGNER / HOST_ACK=UNKNOWN. B 원격 스냅샷에서 R3 보호 승인/READY/dispatch/결과/영수증 미확인. 이전 R2(r0011)도 READY/dispatch/결과/영수증 미확인. 최신 r0012 R3만 신규 요청, 이전 R2의 원본/서명/정책 불변, 새 승인·재큐잉·재실행 요청 금지. 이전 요청의 호스트 취소/실행 여부는 미확인으로 두며 보호 경로에서 정산 필요.
+- **범위:** STATIC_ONLY, 기존 보호 signer/Watcher 정책 유지. 제품 코드·실제 빌드/시험·스킬·운영·Job 변경 없음. 최종 L1Work 업무 인계 HOLD.
+- **NEXT_ONE_ACTION:** Windows 보호 승인 경로에서 R2 미처리 상태를 확인·정산하고 R3만 유효한 요청별 보호 승인 및 READY로 연결; 결과와 영수증을 확인한 뒤 GPT 판정. SCOPE 위임/보호 권한 임의 확대 금지.
+
+---
+
 ## 2026-12-01 KST — Recovery 자율 실행·로컬 수정 r0011 마이크로 인계 초안 / R2 정식 제출
 
 - **설계 후보:** [r0011 초안](L1_CHANNEL_RECOVERY_AUTONOMOUS_FIX_PIPELINE_MICRO_DESIGN_HANDOFF_r0011_20261201_KST.md) commit `dce2fc479fc644731837ee349ceb0ded618fa975`, blob `6be384e865019f95d468c218a741322a9527e4c3`, 43,980 bytes / SHA-256 `820afe079cfb58c00fd7b6b3c882d05c1da2e542cf0d602ada92adbc6533a820`. R1 18건을 44개 상태 전이, 외부 정책/결정형 gate, source/build digest, 독립 맥락 의미 검토, Fix Unit, Map/P0/예산, 검증 수준, 양성 E2E 및 30개 시험에 매핑. [내부 자체 점검](RECOVERY_R0011_INTERNAL_MICRO_DESIGN_CHECK_r0001_20261201_KST.md) 문서·간이 참조 로직 24 PASS, 실제 실행/구현 시험 NOT_RUN.
