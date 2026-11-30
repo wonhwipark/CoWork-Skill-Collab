@@ -1,0 +1,12 @@
+---
+schema: SKILL_COLLAB_READY_V1
+state: READY
+request_id: REQ-COWORK-ARCH-CONTEXT-REVIEW-R1-20261130
+request_revision: 1
+request_path: /SKILL-COLLAB/requests/REQ-COWORK-ARCH-CONTEXT-REVIEW-R1-20261130/REQUEST.md
+request_sha256: 27ff150df6d6d19f028b56ea7c7f0cac50519296613cbffeb160fbb3c89866d7
+package_sha256: 784d76a867cf1ae7c50a4d57900a68c7af402e67788fef70af071479363d98af
+baseline_id: COWORK-LIVE-A-20261114
+---
+
+# ready
