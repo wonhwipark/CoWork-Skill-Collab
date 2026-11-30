@@ -9,6 +9,8 @@ on:
       - 'collab/projects/COWORK-AUTO-APPROVAL-20261115-001/GPT_DISPOSITION_RECOVERY_REQ-*.json'
       - '.github/workflows/cowork-gpt-disposition.yml'
       - 'collab/tools/gpt_disposition_actions.py'
+      - 'collab/tools/codex_disposition_backend.py'
+      - 'collab/tools/tests/test_codex_disposition_backend.py'
       - 'collab/tools/tests/test_gpt_disposition_actions.py'
       - 'collab/tools/gpt_disposition_telegram.py'
       - 'collab/tools/tests/test_gpt_disposition_telegram.py'
@@ -49,14 +51,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m py_compile collab/tools/gpt_disposition_actions.py collab/tools/gpt_disposition_telegram.py collab/tools/telegram_smoke.py
+          python3 -m py_compile collab/tools/codex_disposition_backend.py collab/tools/gpt_disposition_actions.py collab/tools/gpt_disposition_telegram.py collab/tools/telegram_smoke.py
           # Both suites are automatically discovered: 15 disposition + 7 Telegram tests.
           python3 -m unittest discover -s collab/tools/tests -v
 
   gpt-disposition:
     needs: offline-selftest
-    # No GPT API call until explicitly and separately authorized and configured.
+    # User selected the subscription-only local Codex route. Keep legacy code
+    # and claims for audit; no hosted model dispatch, even if stale variables are true.
+    # Re-enabling this paid route requires a separate explicit change and approval.
     if: >-
+      false &&
       github.repository == 'wonhwipark/CoWork-Skill-Collab' &&
       github.ref == 'refs/heads/main' &&
       github.event.repository.private == false &&
