@@ -1,5 +1,14 @@
 # COWORK-AUTO-APPROVAL-20261115-001 — CURRENT
 
+## 2026-11-30 KST — 별도 API 과금 없는 Codex Plus 후속 판정 전환
+
+- **사용자 결정:** 기존 모바일 ChatGPT → Claude 독립 리뷰 → Windows Codex Plus 최종 판정 → Telegram. 별도 API 결제/유료 fallback 0; 구독 포함 사용량 소진 시 HOLD. 기존 API 429 경로 재사용하지 않음.
+- **GPT 완료:** commit d5099a202d0df5e34c3d41c1a7c66f2ae43bf8e4; Codex backend 개발 후보 및 모의시험 10건 추가, 전체 57 PASS, 기존 hosted gpt-disposition SKIP 실제 확인 [Run 46379777040](https://github.com/wonhwipark/CoWork-Skill-Collab/actions/runs/46379777040). API Job source gate=false, 기존 Actions 회귀 유지. 변수/Secret 자체는 미변경, 과거 Run/claim 봉인. 실제 새 모델 호출 0.
+- **상태:** CODEX_BACKEND_CANDIDATE=POSTED_TESTED_OFFLINE / HOSTED_API_JOB=DISABLED_IN_CURRENT_WORKFLOW / WINDOWS_INTEGRATION=NOT_RUN / CODEX_PLUS_AUTH=UNVERIFIED / LIVE=NOT_APPLIED / INDEPENDENT_CODE_REVIEW=NOT_RUN. 기존 Claude watcher 운영을 변경하지 않음. GPT 판정은 통합 전 모바일 수동 처리 가능.
+- **NEXT_ONE_ACTION:** [Windows 통합 원샷 인계](WINDOWS_CODEX_PLUS_DISPOSITION_INTEGRATION_HANDOFF_r0001_20261130_KST.md) G0~G6 실행. 실제 인증/구독 비용 경계/보호 격리/동일 RID 공통 claim/Notifier 실동작 및 승인 확인 후만 LIVE. 호스트 접근 불가 때문에 GPT가 설치·검증 완료 주장하지 않음.
+
+---
+
 ## 2026-11-30 KST — GPT Runner Work 잠금 결함 수정·실사용 429 재확인·실패 Telegram PASS
 
 - **현재:** RUNNER_REQUEST_SCOPE=PASS_HOSTED, OFFLINE_TEST=47_PASS, GPT_API_E2E=BLOCKED_HTTP_429, FAILURE_TELEGRAM=PASS, SUCCESS_DISPOSITION/TELEGRAM=NOT_RUN. [상세 결과·실제 해시·정산](GPT_RUNNER_REQUEST_SCOPE_AND_429_RECOVERY_RESULT_r0001_20261130_KST.md).

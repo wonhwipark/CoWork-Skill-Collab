@@ -1,5 +1,11 @@
 # COWORK-DROPBOX-TO-GITHUB-MIGRATION — 현재 상태
 
+## 2026-11-30 KST — GPT 최종 판정 provider 변경 선택 (Codex Plus)
+
+- [자동 승인 Work 정본](../COWORK-AUTO-APPROVAL-20261115-001/WINDOWS_CODEX_PLUS_DISPOSITION_INTEGRATION_HANDOFF_r0001_20261130_KST.md)을 따른다. 기존 GitHub Actions paid job source gate=false 실제 SKIP, CI 57 PASS. Windows Codex CLI 구독 인증·후속 통합은 아직 NOT_RUN. 기존 Claude watcher/provider 및 claim은 보존. 별도 API 결제/자동 fallback 금지.
+
+---
+
 ## 2026-11-30 KST — GPT 후속 판정 Runner 요청별 잠금 전환
 
 - **현행:** [자동 승인 Work의 정본 결과](../COWORK-AUTO-APPROVAL-20261115-001/GPT_RUNNER_REQUEST_SCOPE_AND_429_RECOVERY_RESULT_r0001_20261130_KST.md). 기존 Work 전체 1회 잠금은 별도 사용자 지시를 받은 다른 독립 리뷰까지 차단했으므로 GPT Runner에서 요청 ID당 1회로 변경. 기존 claim은 불변 보존. 실제 CI 47 PASS; 실사용 GPT POST HTTP 429, 실패 Telegram 실제 전송 PASS, GPT 성공 판정은 미완료. API/Telegram true 로그 확인.
