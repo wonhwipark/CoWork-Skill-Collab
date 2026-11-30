@@ -1,5 +1,15 @@
 # L1-WORKSPACE-RAG-20261111-001 — CURRENT
 
+## 2026-12-01 KST — Channel Recovery 자율 실행·로컬 수정 마이크로 설계 r0010 정식 리뷰 접수
+
+- **설계 후보:** [r0010](L1_CHANNEL_RECOVERY_AUTONOMOUS_FIX_PIPELINE_MICRO_DESIGN_r0010_20261201_KST.md), commit `fd2be45fbef458c6425470ebd0558ea80908bf4d`, blob `ee89f97feaf5c572de23cab9c11dac29d2c495a2`, 24,999 bytes, SHA-256 `1bcca781e99cb45faeedd94b2e7c0a668ae77cbc737da20c110834f9ed335b6f`. r0008 계약 유지, 사용자 단일 요청 PR/CL/이슈→자체 V4 판정→승인 로컬 격리 branch·code-fix·검증→후보 보고·다음 후보→최종 보고. Source Map r0005 정확 조회/원문 검증/권한·pin, 기존 스킬 REUSE/CONNECT, 별도 효과 비교. 업무 GPT는 개발 관리만; 정상 실행에 중간 필수 개입 없음.
+- **정식 요청:** [REQUEST](../../requests/REQ-L1-CHANNEL-RECOVERY-AUTONOMOUS-FIX-R1-20261201/REQUEST.md) · [SOURCE_PIN](../../requests/REQ-L1-CHANNEL-RECOVERY-AUTONOMOUS-FIX-R1-20261201/SOURCE_PIN.json) · [ZIP](../../packages/l1_channel_recovery_autonomous_fix_r0010_1201_REVIEW_INPUT.zip). Commit A `377a41576881bdab6e3a999bdf053642479e805a`, B `f2ac00aaad720f62bacc4a448d94089c9f557474`; ZIP 170,963 bytes/SHA-256 `f6730400eec27d7421746d456c5a0a1412a8f8efb3069e34e47f907c3b3ce03f`, 8개 항목 CRC·경로·SHA 및 A/B 원격 readback PASS. 최신 아키텍처 r0004 CoWork 정본/미러 일치 및 원본 ZIP 포함(AR01~10). 동등 API 검증, 표준 Python 제출기 직접 실행 아님. 이전 r0003 리뷰와 별개 신규 범위.
+- **상태:** SUBMITTED_AWAITING_PROTECTED_SIGNER / HOST_ACK=UNKNOWN. B snapshot에서 REQUEST/PIN/ZIP 확인, 승인 서명·READY·dispatch·리뷰/영수증 없음. 실제 보호 signer 권한·접수 여부 미확인. 임의 승인·READY·재제출 금지.
+- **미확인:** 실제 Recovery 및 의존 스킬/Source Map 활성 원본·action, 승인된 로컬 수정 지원, Qwen 효과, 제품 시험. L1Work 최신 인계는 r0008 유지. 제품 코드/운영 설정/Job/설치/아키텍처 정본 변경 없음.
+- **NEXT_ONE_ACTION:** 동일 RID의 보호 승인·리뷰 결과/영수증 확인 후 설계 GPT 판정 및 보완, 이후 업무 GPT 최종 인계.
+
+---
+
 ## 2026-11-30 KST — Viewer 개발·유지보수 이관 준비
 
 - **상태:** G0 준비 / 이관 미확정. [통합 인계 r0002](L1_VIEWER_DEVELOPMENT_OWNERSHIP_TRANSITION_HANDOFF_r0002_20261130_KST.md) · [업무 GPT 인계](https://github.com/wonhwipark/L1Work/blob/main/handoffs/L1_VIEWER_DEVELOPMENT_OWNERSHIP_TRANSITION_HANDOFF_r0002_20261130_KST.md). 양쪽 main 게시 및 원격 본문 일치, Git blob 937b0cea38089b96ddcda17cd5b42e0bb4bb8394, 19286 bytes, SHA-256 `5a48ce4de5e33e4ec82ed0c1037601e0a4821f6571e62aebe5d1f9fc6279302d`.
