@@ -1,0 +1,23 @@
+{
+  "key_id": "cowork-approver-1",
+  "payload": {
+    "expires_at": "2026-12-01T11:00:18.101741+00:00",
+    "issued_at": "2026-12-01T09:00:18.101741+00:00",
+    "knowledge_refs_hash": "d84c599b38b661764ac1ef97be223d823d5a916ea7a4dfcabaf4d575e82c6652",
+    "local_policy_revision": "1",
+    "nonce": "220b4a62c190ce4160360137e0b63cfc",
+    "package_path": "/SKILL-COLLAB/packages/l1_channel_recovery_autonomous_fix_r0012_1201_REVIEW_INPUT.zip",
+    "package_sha256": "bb87e5d06313416c5ee6ed1ec7674c615e50cb9c2e62ff34666856f689bb9467",
+    "package_size_bytes": 280210,
+    "ready_sha256": "29416a458bd1018d6a3392801d1df3761443a1fb2ef27109daa26415fda66d75",
+    "repo_id": "1451933830",
+    "request_id": "REQ-L1-CHANNEL-RECOVERY-AUTONOMOUS-FIX-R3-20261201",
+    "request_revision": "1",
+    "request_sha256": "5320b569df3a6ea50f9f534adf763b0b908e1e6f87b6b4ead837ce90bec504c1",
+    "run_policy_ref": "POLICY-STATIC-V1",
+    "schema": "SKILL_COLLAB_APPROVAL_PAYLOAD_V1",
+    "source_commit": "67e780a8b5572b4a368fcb5b1eb93026a465fd6b"
+  },
+  "schema": "SKILL_COLLAB_APPROVAL_SIG_V1",
+  "signature": "Gy8wLumrgNzlvxovzH2cGevL9BFGGmZPHZQxUYN/Nmfxm2QseJ3+Iv72D7Ka2MDAAdQeJVnIzkWXzLJjUXf4CQ=="
+}
