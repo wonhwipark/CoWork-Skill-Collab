@@ -1,5 +1,34 @@
 # Issue Analyzer — CURRENT
 
+## 2026-12-02 KST · Issue Analyzer 선행 원인 분석 r0002 · R2 정식 독립 리뷰
+
+- **현재** — R1 GPT 판정의 차단 1·주요 6·경미 7을 [상세 설계 인계 r0002](L1_ISSUE_ANALYZER_LOW_LLM_SOURCE_MAP_ROOT_CAUSE_DESIGN_HANDOFF_r0002_20261202_KST.md)의 조항과 수락 시험에 반영했어요. **REQ-L1-ISSUE-ANALYZER-SOURCE-MAP-RCA-R2-20261202 정식 제출 및 원격 검증 완료.** 2026-12-02 08:53 KST 원격 기준 보호 승인 대기. 서명·READY·실행·결과 원격 미관측. 상태 SUBMITTED_AWAITING_PROTECTED_SIGNER, HOST_ACK=UNKNOWN.
+- **핵심 변경** — 캡처 해시와 빌드 증거를 묶고 불일치 시 Map 근거와 원인 확인을 결정형으로 막아요. peer 근거와 미관측 구간을 기록하고 정상 변형, 호출별·누적 토큰, 조사 범위, 수정 전 source/build 쌍 평가를 보강했어요. R2에 동봉된 r0004의 00~03절 읽기와 AR01~AR10 대조를 독립 검토 범위로 명시했어요.
+- **검증** — R1 원본·요청·실행·결과·영수증 바이트 확인. 로컬 합성 T01~T11 11개 그룹 PASS, 정식 제출 사전검사 PASS, ZIP 12개 항목·manifest 원본 7개·CRC·원격 바이트 및 PIN 정합성 PASS. 업무 호스트 G0 결과와 실제 구현/효과/회귀 시험은 미검증이에요.
+- **고정 요청** — Commit A 90eed1ed9ce0bbfe3dfffb962ae9202b2b068770가 REQUEST+ZIP, Commit B 3146696801598c3d4f64c8368dcc596473573bb3가 해당 Commit A의 PIN이에요. [REQUEST](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/90eed1ed9ce0bbfe3dfffb962ae9202b2b068770/collab/requests/REQ-L1-ISSUE-ANALYZER-SOURCE-MAP-RCA-R2-20261202/REQUEST.md) · [리뷰 ZIP](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/90eed1ed9ce0bbfe3dfffb962ae9202b2b068770/collab/packages/issue_analyzer_source_map_root_cause_design_r0002_1202_REVIEW_INPUT.zip) · [SOURCE_PIN](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/3146696801598c3d4f64c8368dcc596473573bb3/collab/requests/REQ-L1-ISSUE-ANALYZER-SOURCE-MAP-RCA-R2-20261202/SOURCE_PIN.json)
+- **다음 한 행동** — 같은 R2의 보호 승인/접수 상태 또는 게시된 결과와 영수증을 기존 Windows 경로에서 확인해요.
+
+### r0002 제출 검증 기록
+
+제출 사전검사 기준 원격 HEAD 1aaa9b8a5927c0b0166e0d438172973c718ecad1 · manifest VERIFIED · 원격 PIN PASS_PINNED_INPUTS_ONLY.
+
+| 고정 산출물 | 바이트 | SHA-256 |
+|---|---:|---|
+| 설계 MD | 31,941 | 4cd803229e1c365dce409a6ab8ca243ac5b63e1f382adc93f01f3957bb20454c |
+| REQUEST | 2,477 | d9f71c8888fe45bd1be954cba7ed609ae4f7f3e5cf49c7118bb927592572e975 |
+| 리뷰 ZIP | 83,219 | 7aade826186dadc9a937385b4d1f356f16eee24cc21cbae6988794c49ff63b76 |
+| SOURCE_PIN | 128 | 76e13b56825ea58268631299b754cfaed8b132cd9e29b8931530c6fc6c0df041 |
+
+| manifest 원본 | Git blob | 바이트 | SHA-256 |
+|---|---|---:|---|
+| [CoWork_L1_Integrated_Architecture_20261125_KST.html](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/1aaa9b8a5927c0b0166e0d438172973c718ecad1/collab/projects/COWORK-SKILL-DISCOVERY-20261112-001/CoWork_L1_Integrated_Architecture_20261125_KST.html) | f66fd8117bfb03185ab6b4cc1bc640b4eee0fd39 | 37,714 | 275d0695f4f00c6a87b729f9865128a2c55762efd564b6f2b43a05a9baba4b6f |
+| [L1_SOURCE_MAP_EXTRACTION_PILOT_HANDOFF_r0005_20261130_KST.md](https://github.com/wonhwipark/L1Work/blob/5e85d64a95a34e95dc34e9fe581d45f9ac3c1d50/handoffs/L1_SOURCE_MAP_EXTRACTION_PILOT_HANDOFF_r0005_20261130_KST.md) | fc853beffdfafb1b8bfe000287ebb49402c1999d | 48,258 | dc12f707fcaa2668c5bbbdbf80dbeaca28b3898d50f8ca67c83062c2ffde16b7 |
+| [L1_KNOWLEDGE_UPDATER_QWEN36_EXECUTION_REFERENCE_r0005_20261128_KST.md](https://github.com/wonhwipark/L1Work/blob/5e85d64a95a34e95dc34e9fe581d45f9ac3c1d50/handoffs/L1_KNOWLEDGE_UPDATER_QWEN36_EXECUTION_REFERENCE_r0005_20261128_KST.md) | 0c7d9dd608339276ad9d2ccfb5f997f34bd6fda6 | 20,549 | b4782e96ad6373cf6abf07f74a9b9f8414f94fc303a4a7cfabcdb9d6e7bbf81e |
+| [GPT_ISSUE_ANALYZER_SOURCE_MAP_RCA_R1_DISPOSITION_r0001_20261202_KST.md](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/1aaa9b8a5927c0b0166e0d438172973c718ecad1/collab/projects/ISSUE-ANALYZER-20261114-001/GPT_ISSUE_ANALYZER_SOURCE_MAP_RCA_R1_DISPOSITION_r0001_20261202_KST.md) | 090e1ab3902451c2994ae9be79f9a33d5539f6c6 | 10,880 | 5fc559d929e91b82ea63c6f6956c84fb531841ff86220d710e22f5b3dc0f4778 |
+| [REVIEW_RESULT_1.md](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/96ce759ff84a37555ae038d66d252aa87dffe947/collab/reviews/REQ-L1-ISSUE-ANALYZER-SOURCE-MAP-RCA-R1-20261202/REVIEW_RESULT_1.md) | 04dc9a87ed6f88b1ac4ae5583f26d06baeecab9b | 11,996 | bc2cd89884787332ad762395c04315efa998a3b6a53769855914896ed2e30eee |
+| [RECEIPT_1.md](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/e44a501b682d872e9ec30609ab65f649bca265dc/collab/receipts/REQ-L1-ISSUE-ANALYZER-SOURCE-MAP-RCA-R1-20261202/RECEIPT_1.md) | bdb1884589350620c0e73a7ec0d11a7b4a0e0934 | 357 | ccb52f683ab6e443bc447f77108e1fcd416843feb2accbe4f688bba3f5cefb38 |
+| [L1_ISSUE_ANALYZER_LOW_LLM_SOURCE_MAP_ROOT_CAUSE_DESIGN_HANDOFF_r0001_20261202_KST.md](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/1aaa9b8a5927c0b0166e0d438172973c718ecad1/collab/projects/ISSUE-ANALYZER-20261114-001/L1_ISSUE_ANALYZER_LOW_LLM_SOURCE_MAP_ROOT_CAUSE_DESIGN_HANDOFF_r0001_20261202_KST.md) | f34ae9cc7250665107327bcf3a03e82b4923b5ed | 26,914 | 6c39fa47338bd43978d050e2bb8e2d82587a2765d9608384798c6688851744b5 |
+
 ## 2026-12-02 KST · Issue Analyzer 선행 원인 분석 R1 독립 리뷰 · GPT 판정
 
 - **현재 판정:** R1 요청 rev 1의 Windows 정적 리뷰 완료와 영수증 정합성 PASS. Claude 조건부 진행(BLOCKING 1 / MAJOR 6 / MINOR 7), GPT 설계 r0001 **REVISE**. Tracker의 FAIL은 r0001 설계 게이트 상태예요. [판정 및 14건 반영 조건](GPT_ISSUE_ANALYZER_SOURCE_MAP_RCA_R1_DISPOSITION_r0001_20261202_KST.md)
