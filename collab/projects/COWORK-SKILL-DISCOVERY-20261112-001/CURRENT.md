@@ -1,5 +1,17 @@
 # COWORK-SKILL-DISCOVERY-20261112-001 — CURRENT
 
+## 2026-12-01 KST — G1-A 제출 검사 게시·G1-B v0.2.36 후보 완료 (LIVE 불변)
+
+- 결과: [CLAUDE_ARCHITECTURE_CONTEXT_G1_RESULT_FOR_GPT_r0001_20261201_KST.md](CLAUDE_ARCHITECTURE_CONTEXT_G1_RESULT_FOR_GPT_r0001_20261201_KST.md)
+- **G1-A PASS:** `collab/ops` 반영(`5e9359fa`, F9 `c155187f`), 계약 r0013. ops 시험 193 PASS/1 SKIP(변경 전 23 FAIL은 Windows 시험 결함, 수정). 실제 Git object 대조·변조 차단·기존 요청 38건/ZIP 37개 호환 확인.
+- **G1-B 후보 PASS:** [v0.2.36 후보](g1b_v0_2_36_candidate/) ZIP `4385f552…`, 1075 PASS/12 SKIP. auto-memory 차단·추가 CLAUDE.md env 제거·knowledge 문구. **설치 안 함**, 실제 메모리 미로딩 NOT_RUN, 고정 모델 미결정.
+- **다음 제출부터 적용:** `Architecture-Context` 선언, 생성 문서 `generated` 분류, API 게시 증거. 이미 게시된 요청은 재판정하지 않음.
+- 운영 설치·설정·READY·모델 호출·신규 리뷰 0. G2/G3 NOT_RUN.
+- **NEXT_ONE_ACTION:** GPT는 다음 제출에 r0013 적용. LIVE는 사용자의 고정 모델 결정과 v0.2.36 설치 승인 후 G2.
+
+---
+
+
 ## 2026-12-01 KST — 사용자 개입 최소화 및 G1 연속 수행 전환
 
 - G0 판정 ACCEPT_WITH_CORRECTIONS: A1~A6 채택, B1~B3 개발 후보로 채택(B1 정확한 모델 선택 및 LIVE는 별도 승인), B4 후속. F6 출처 원본 manifest 필수/생성 자료 구분/미확인 차단. API 직접 경로 동일 검사 필수, NOT_RUN으로 게시 허용 금지.
