@@ -1,5 +1,13 @@
 # Issue Analyzer — CURRENT
 
+## 2026-12-02 KST · Issue Analyzer 선행 원인 분석 R1 독립 리뷰 · GPT 판정
+
+- **현재 판정:** R1 요청 rev 1의 Windows 정적 리뷰 완료와 영수증 정합성 PASS. Claude 조건부 진행(BLOCKING 1 / MAJOR 6 / MINOR 7), GPT 설계 r0001 **REVISE**. Tracker의 FAIL은 r0001 설계 게이트 상태예요. [판정 및 14건 반영 조건](GPT_ISSUE_ANALYZER_SOURCE_MAP_RCA_R1_DISPOSITION_r0001_20261202_KST.md)
+- **주요 차단:** 로그 캡처의 실제 source/build를 입증하고 그 값으로만 Map을 조회하는 규칙이 필요해요. 빌드 미확인·불일치에서 Map 근거 확정과 원인 확인은 0건이어야 해요. 저사양 LLM 예산·자료 기반 도구 선택·정상 변형·관측 공백은 보완 대상으로 수용했어요.
+- **실행·증거:** REQ-L1-ISSUE-ANALYZER-SOURCE-MAP-RCA-R1-20261202. 요청 ID·rev·ZIP SHA-256·처리 키와 APPROVAL_SIG payload·READY 바인딩 일치. [리뷰 결과](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/96ce759ff84a37555ae038d66d252aa87dffe947/collab/reviews/REQ-L1-ISSUE-ANALYZER-SOURCE-MAP-RCA-R1-20261202/REVIEW_RESULT_1.md) · [영수증](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/e44a501b682d872e9ec30609ab65f649bca265dc/collab/receipts/REQ-L1-ISSUE-ANALYZER-SOURCE-MAP-RCA-R1-20261202/RECEIPT_1.md) · [디스패치](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/44da617fbd1c4d6b7d1e287edb25c2fc9d7d2d1e/collab/dispatch/REQ-L1-ISSUE-ANALYZER-SOURCE-MAP-RCA-R1-20261202/DISPATCH_1.md). 알림 비용 $0.24는 사용자 전달 표기예요.
+- **허용 범위와 미확인:** 읽기 전용 G0 확인은 가능해요. G1~G3와 제품 적용은 r0002 및 후속 수락까지 보류해요. Claude의 아키텍처 대조는 PROVIDED_NOT_READ이고 GPT 정적 대조는 판정서에 기록했어요. 업무 호스트의 활성판·실제 로그·Qwen 효과는 미검증이에요.
+- **다음 한 행동:** B1을 우선 반영해 r0002 설계에 선행 조건과 회귀 시험을 고정해요.
+
 ## 2026-12-02 KST · 선행 원인 분석 저사양 LLM 설계 r0001 · 정식 독립 리뷰 접수
 
 - **현재:** 업무 GPT 이관 후 증상 시점 확인은 사용자 보고에 근거해요. 선행 상태 위반을 좁히기 위한 [상세 설계·업무 인계 r0001](L1_ISSUE_ANALYZER_LOW_LLM_SOURCE_MAP_ROOT_CAUSE_DESIGN_HANDOFF_r0001_20261202_KST.md)를 작성했고, **REQ-L1-ISSUE-ANALYZER-SOURCE-MAP-RCA-R1-20261202 정식 제출 및 원격 검증 완료**. 서명·READY·실행·결과는 2026-12-02 08:04 KST 원격 확인 시점에 미관측이에요. HOST_ACK=UNKNOWN, INDEPENDENT_REVIEW=PENDING.

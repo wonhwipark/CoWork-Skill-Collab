@@ -5,11 +5,11 @@
       "work_id": "ISSUE-ANALYZER-20261114-001",
       "skill": "issue-analyzer",
       "title": "Issue Analyzer 선행 원인 분석과 Source Map 조회",
-      "phase": "REVIEW",
+      "phase": "DISPOSITION",
       "owner": "GPT",
       "self_test": "NOT_RUN",
-      "independent_review": "PENDING",
-      "next_action": "Windows 보호 승인 경로에서 REQ-L1-ISSUE-ANALYZER-SOURCE-MAP-RCA-R1-20261202의 접수·유효 권한 확인 후 같은 요청의 결과 및 영수증 회수"
+      "independent_review": "FAIL",
+      "next_action": "R1 B1 빌드 증거·확정 차단과 수용 조건을 r0002에 반영. 읽기 전용 G0 확인 범위 유지"
     }
   ]
 }
