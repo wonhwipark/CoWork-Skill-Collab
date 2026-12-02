@@ -1,0 +1,23 @@
+{
+  "key_id": "cowork-approver-1",
+  "payload": {
+    "expires_at": "2026-12-02T07:09:50.592556+00:00",
+    "issued_at": "2026-12-02T05:09:50.592556+00:00",
+    "knowledge_refs_hash": "d84c599b38b661764ac1ef97be223d823d5a916ea7a4dfcabaf4d575e82c6652",
+    "local_policy_revision": "1",
+    "nonce": "a641e467feec4ab58251126274b40610",
+    "package_path": "/SKILL-COLLAB/packages/issue_analyzer_source_map_root_cause_design_r0002_1202_REVIEW_INPUT.zip",
+    "package_sha256": "7aade826186dadc9a937385b4d1f356f16eee24cc21cbae6988794c49ff63b76",
+    "package_size_bytes": 83219,
+    "ready_sha256": "6009bca3715d89c871693663b244bf62ecd3e2a1c60e7755156b3a29100c0181",
+    "repo_id": "1451933830",
+    "request_id": "REQ-L1-ISSUE-ANALYZER-SOURCE-MAP-RCA-R2-20261202",
+    "request_revision": "1",
+    "request_sha256": "d9f71c8888fe45bd1be954cba7ed609ae4f7f3e5cf49c7118bb927592572e975",
+    "run_policy_ref": "POLICY-STATIC-V1",
+    "schema": "SKILL_COLLAB_APPROVAL_PAYLOAD_V1",
+    "source_commit": "90eed1ed9ce0bbfe3dfffb962ae9202b2b068770"
+  },
+  "schema": "SKILL_COLLAB_APPROVAL_SIG_V1",
+  "signature": "qD+8Dq9m/I5GrmF00F/vlHIQsvC/J4ApuAwHPL2rEy5fchr+rL96I9fofWqe1Jh4OthJDBToOyBSDvqE1ns5Ag=="
+}
