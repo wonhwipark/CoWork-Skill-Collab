@@ -1,5 +1,16 @@
 # COWORK-SKILL-DISCOVERY-20261112-001 — CURRENT
 
+## 2026-12-03 KST — L1 Cleanup Windows/Linux 동작 콘셉트 및 개선 R1 제출
+
+- 사용자 요구: 일반 정리 요청에서 로그 외 OpenCode·VS Code·전체 스킬 경로 자동 진단, 임시파일/폴더 재귀 탐색, 실제 확보 용량과 제외/실패 원인 보고.
+- 설계: [L1_CLEANUP_OPERATING_CONCEPT_AND_IMPROVEMENT_DESIGN_r0001_20261203_KST.md](L1_CLEANUP_OPERATING_CONCEPT_AND_IMPROVEMENT_DESIGN_r0001_20261203_KST.md). 기존 v0.13.7 기능 재사용/연결 우선. 운영 자동 삭제 범위 불변, 데이터 보호 및 별도 승인 유지. 설치본 및 사용자 실사용 미삭제 직접 원인 미확인.
+- [정식 R1 REQUEST](../../requests/REQ-L1-CLEANUP-CROSS-PLATFORM-DESIGN-R1-20261203/REQUEST.md) · [SOURCE_PIN](../../requests/REQ-L1-CLEANUP-CROSS-PLATFORM-DESIGN-R1-20261203/SOURCE_PIN.json) · [리뷰 입력 ZIP](../../packages/l1_cleanup_cross_platform_design_r0001_1203_REVIEW_INPUT.zip) · [게시 검증 근거](L1_CLEANUP_R1_PUBLICATION_EVIDENCE_20261203.json). r0013 수동 동등 검증, 고정 최신 공개 원본 ZIP·r0002 인계·아키텍처 r0005 동봉. 281387 bytes / SHA-256 45c45bc8e07ee3fe207311ad8f6507d3d06ac149f8e4d4f4b61cb7471880fca5.
+- Commit A eb689538ca02c198887cb176ac24acde33d5a435 / B edb23b24396b0a6268297ec1131fd10ec05b8f22. REQUEST·ZIP 원격 SHA-256 및 PIN·고정 바이트 일치 PASS. 표준 Python 검사 실행 대신 API 수동 동등 검사 사용. 조회 시 APPROVAL_SIG/READY 및 리뷰 결과 미게시, HOST_ACK=UNKNOWN. SUBMITTED_AWAITING_PROTECTED_SIGNER. 신규 승인/서명·READY 직접 생성 없음.
+- 이번 신규 구현·통합 회귀·실제 Windows/Linux 호스트 시험·삭제·정식 배포 NOT_RUN. r0002의 이전 격리 합성 시험 12건은 이력으로만 참조. L1Work 기존 공개 v0.13.7 보존.
+- NEXT_ONE_ACTION: 기존 보호 signer의 접수·승인 상태와 동일 RID 리뷰 결과/영수증을 확인 후 GPT 수동 판정. SCOPE 차단이면 기존 보호된 단발 승인 절차만 사용, 중복 요청 금지.
+
+---
+
 ## 2026-12-01 KST — G1-A 제출 검사 게시·G1-B v0.2.36 후보 완료 (LIVE 불변)
 
 - 결과: [CLAUDE_ARCHITECTURE_CONTEXT_G1_RESULT_FOR_GPT_r0001_20261201_KST.md](CLAUDE_ARCHITECTURE_CONTEXT_G1_RESULT_FOR_GPT_r0001_20261201_KST.md)
