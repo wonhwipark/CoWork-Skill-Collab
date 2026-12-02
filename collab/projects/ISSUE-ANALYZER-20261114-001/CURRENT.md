@@ -1,5 +1,13 @@
 # Issue Analyzer — CURRENT
 
+## 2026-12-02 KST · Issue Analyzer 원인 분석 업무 GPT 인계 r0003
+
+- **현재** — R2 조건부 판정과 13건 지적의 수락 조건을 r0003으로 정리하고 L1Work main의 handoffs/에 게시했어요. 2026-12-02 16:34 KST 기준 원격 본문·SHA-256·인덱스 등록을 확인했어요. [r0003 인계서](https://github.com/wonhwipark/L1Work/blob/e72733ae16ee3b648815c270b92e758b5d1d191d/handoffs/L1_ISSUE_ANALYZER_LOW_LLM_SOURCE_MAP_RCA_IMPLEMENTATION_HANDOFF_r0003_20261202_KST.md)
+- **인계 내용** — 읽기 전용 G0 프롬프트, 캡처/실효 빌드·peer·대안 판정, 보고서·Workflow/Kernel 전달, 저사양 LLM의 토큰·시간 한도, G1·G2 수락 시험과 G3 사전 등록 기준이에요.
+- **현재 진행 범위** — G0 읽기 전용 확인은 가능해요. G1·G2는 R2 주요 1~3과 연동 회귀 수락까지 HOLD이고, G3·확대는 주요 4의 평가 계획 고정 및 증거 확보 뒤에 판단해요. r0003 독립 리뷰, 실제 G0와 제품 적용·효과는 미검증이에요.
+- **고정 근거** — L1Work 커밋 e72733ae16ee3b648815c270b92e758b5d1d191d, 21,567 bytes, SHA-256 7bd98d30bec427b658b65ed36ad5d76136361294aacdce761bd9f7e028bd0c2a. [인계 인덱스](https://github.com/wonhwipark/L1Work/blob/e72733ae16ee3b648815c270b92e758b5d1d191d/handoffs/current-index.json)
+- **다음 한 행동** — 업무 GPT가 인계서 §1의 G0 요청으로 실제 진입점·캡처/빌드·peer·Reader·소비 계약을 확인하고 기존 Work로 근거를 회수해요.
+
 ## 2026-12-02 KST · Issue Analyzer 선행 원인 분석 R2 · GPT 판정
 
 - **현재** — Windows 정적 독립 리뷰 완료·영수증 정합성 PASS. Claude·GPT 조건부 진행(차단 0 / 주요 4 / 경미 9). Tracker의 FAIL은 G1 설계 진입 조건 미통과를 뜻해요. [GPT 판정 및 13건 수락 조건](GPT_ISSUE_ANALYZER_SOURCE_MAP_RCA_R2_DISPOSITION_r0001_20261202_KST.md)
