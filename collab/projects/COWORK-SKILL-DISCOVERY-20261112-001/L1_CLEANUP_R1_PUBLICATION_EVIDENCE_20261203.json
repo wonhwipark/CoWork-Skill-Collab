@@ -1,0 +1,85 @@
+{
+  "schema": "MANUAL_EQUIVALENT_PUBLICATION_EVIDENCE_V1",
+  "verified_head": "2fd20cdf5d2cded942d04555710857fd4e870278",
+  "l1work_head": "b8de42975297d32cdfe1595c88a1e91b83fd8310",
+  "request_id": "REQ-L1-CLEANUP-CROSS-PLATFORM-DESIGN-R1-20261203",
+  "request_sha256": "42d62cf0ecd1f18d414f5a99ec58f9d4db0c03cc4bc694b0286e2008a7e5cb55",
+  "package_sha256": "45c45bc8e07ee3fe207311ad8f6507d3d06ac149f8e4d4f4b61cb7471880fca5",
+  "package_size_bytes": 281387,
+  "publication_checks": {
+    "status": "PASS",
+    "method": "manual equivalent r0013: branch head original sources fetched at exact commits and computed blob SHA1/SHA256, full manifest coverage, local+central ZIP names bounds CRC and bytes verified, request keys and policy contract",
+    "architecture_context": "REQUIRED",
+    "sources": [
+      {
+        "repo": "wonhwipark/CoWork-Skill-Collab",
+        "path": "collab/projects/COWORK-SKILL-DISCOVERY-20261112-001/CoWork_L1_Integrated_Architecture_20261125_KST.html",
+        "commit": "2fd20cdf5d2cded942d04555710857fd4e870278",
+        "entry": "evidence/CoWork_L1_Integrated_Architecture_20261125_KST.html",
+        "revision": "r0005",
+        "git_blob": "af5b84c8cc34ab462bd9ded074b52ce9af4bf0fc",
+        "sha256": "ccbac59db28377c2a0dd5b846538a8d28ce6dafa50abee52362b6852898e0927",
+        "bytes": 39884
+      },
+      {
+        "repo": "wonhwipark/L1Work",
+        "path": "l1-cleanup_v0_13_7_1120.zip",
+        "commit": "b8de42975297d32cdfe1595c88a1e91b83fd8310",
+        "entry": "evidence/l1-cleanup_v0_13_7_1120.zip",
+        "revision": "0.13.7",
+        "git_blob": "f0a0924e448226facf12dbfec9e764eb72172661",
+        "sha256": "a1a2daf42bb079bd7531ce73376f014dff9a2b4218bbd73c99a64be50d90f2f2",
+        "bytes": 216672
+      },
+      {
+        "repo": "wonhwipark/L1Work",
+        "path": "handoffs/L1_CLEANUP_CROSS_PLATFORM_INTEGRATION_ONESHOT_r0002_20261202_KST.md",
+        "commit": "b8de42975297d32cdfe1595c88a1e91b83fd8310",
+        "entry": "evidence/L1_CLEANUP_CROSS_PLATFORM_INTEGRATION_ONESHOT_r0002_20261202_KST.md",
+        "revision": "r0002",
+        "git_blob": "4addfd3e9c34ca55861f494fa7d591df244bcdc8",
+        "sha256": "1e60c598619cada7c27987907548a5ee90ecc356800cf500c65bfb59285308ef",
+        "bytes": 13252
+      }
+    ],
+    "manifest": "VERIFIED",
+    "entries": [
+      {
+        "entry": "evidence/CoWork_L1_Integrated_Architecture_20261125_KST.html",
+        "bytes": 39884,
+        "sha256": "ccbac59db28377c2a0dd5b846538a8d28ce6dafa50abee52362b6852898e0927",
+        "git_blob": "af5b84c8cc34ab462bd9ded074b52ce9af4bf0fc",
+        "crc32": "9288a441"
+      },
+      {
+        "entry": "evidence/l1-cleanup_v0_13_7_1120.zip",
+        "bytes": 216672,
+        "sha256": "a1a2daf42bb079bd7531ce73376f014dff9a2b4218bbd73c99a64be50d90f2f2",
+        "git_blob": "f0a0924e448226facf12dbfec9e764eb72172661",
+        "crc32": "ab4c2d69"
+      },
+      {
+        "entry": "evidence/L1_CLEANUP_CROSS_PLATFORM_INTEGRATION_ONESHOT_r0002_20261202_KST.md",
+        "bytes": 13252,
+        "sha256": "1e60c598619cada7c27987907548a5ee90ecc356800cf500c65bfb59285308ef",
+        "git_blob": "4addfd3e9c34ca55861f494fa7d591df244bcdc8",
+        "crc32": "e76d1e93"
+      },
+      {
+        "entry": "L1_CLEANUP_OPERATING_CONCEPT_AND_IMPROVEMENT_DESIGN_r0001_20261203_KST.md",
+        "bytes": 8899,
+        "sha256": "f5519befc83ca312310749be3a17fc2f973ab8a2262bdec59f09e8f539025f16",
+        "git_blob": "cbc1fbfa5a442772cf0e954d62dcd908ea99fbe4",
+        "crc32": "18736b65"
+      },
+      {
+        "entry": "SOURCE_MANIFEST.json",
+        "bytes": 1748,
+        "sha256": "0828c767094cc16149bac3cfb5468f742a76814b8466f21613e6abd57ab46fe0",
+        "git_blob": "a8bfe1d0c5a05ec32d02d6f4c395dd047941c92f",
+        "crc32": "1b9c7251"
+      }
+    ]
+  },
+  "authorization": "NOT_CHECKED"
+}
