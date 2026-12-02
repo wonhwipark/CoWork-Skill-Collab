@@ -1,0 +1,12 @@
+---
+schema: SKILL_COLLAB_READY_V1
+state: READY
+request_id: REQ-L1-ISSUE-ANALYZER-SOURCE-MAP-RCA-R2-20261202
+request_revision: 1
+request_path: /SKILL-COLLAB/requests/REQ-L1-ISSUE-ANALYZER-SOURCE-MAP-RCA-R2-20261202/REQUEST.md
+request_sha256: d9f71c8888fe45bd1be954cba7ed609ae4f7f3e5cf49c7118bb927592572e975
+package_sha256: 7aade826186dadc9a937385b4d1f356f16eee24cc21cbae6988794c49ff63b76
+baseline_id: COWORK-LIVE-A-20261114
+---
+
+# ready
