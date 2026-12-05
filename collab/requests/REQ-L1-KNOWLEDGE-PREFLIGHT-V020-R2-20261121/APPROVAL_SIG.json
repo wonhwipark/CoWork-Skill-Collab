@@ -1,0 +1,23 @@
+{
+  "key_id": "cowork-approver-1",
+  "payload": {
+    "expires_at": "2026-12-05T16:45:21.382086+00:00",
+    "issued_at": "2026-12-05T14:45:21.382086+00:00",
+    "knowledge_refs_hash": "d84c599b38b661764ac1ef97be223d823d5a916ea7a4dfcabaf4d575e82c6652",
+    "local_policy_revision": "1",
+    "nonce": "77aacd13f1636f8a63110f48f9a3ec16",
+    "package_path": "/SKILL-COLLAB/packages/knowledge_analysis_preflight_v0_2_0_1121_REVIEW_INPUT.zip",
+    "package_sha256": "90a0d55842138d4c813f0dbc3a5c8e4625e84a110afe68035348297ffedad1f3",
+    "package_size_bytes": 16138,
+    "ready_sha256": "7e0a5159724a4385420bf9376035a8a428d8a1f8219041fd8e1b21c8c1c8effd",
+    "repo_id": "1451933830",
+    "request_id": "REQ-L1-KNOWLEDGE-PREFLIGHT-V020-R2-20261121",
+    "request_revision": "1",
+    "request_sha256": "04268a1c549ad35ace6f4a47d4e8af47c378f4cb4e27fab12eac58d396094389",
+    "run_policy_ref": "POLICY-STATIC-V1",
+    "schema": "SKILL_COLLAB_APPROVAL_PAYLOAD_V1",
+    "source_commit": "50a8b5d9e832b1fbf9095c729c813e83134b1fd8"
+  },
+  "schema": "SKILL_COLLAB_APPROVAL_SIG_V1",
+  "signature": "DaqDY5DsJEiuDc8J19bbyPT0PWLjpg1DAIAtsxkVXIVznI9Euc9KU10hpe+Owd+VOxyDBDspdyOWQbh1g+TADg=="
+}
