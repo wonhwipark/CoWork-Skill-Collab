@@ -1,0 +1,12 @@
+---
+schema: SKILL_COLLAB_READY_V1
+state: READY
+request_id: REQ-L1-KNOWLEDGE-PREFLIGHT-V020-R2-20261121
+request_revision: 1
+request_path: /SKILL-COLLAB/requests/REQ-L1-KNOWLEDGE-PREFLIGHT-V020-R2-20261121/REQUEST.md
+request_sha256: 04268a1c549ad35ace6f4a47d4e8af47c378f4cb4e27fab12eac58d396094389
+package_sha256: 90a0d55842138d4c813f0dbc3a5c8e4625e84a110afe68035348297ffedad1f3
+baseline_id: COWORK-LIVE-A-20261114
+---
+
+# ready
