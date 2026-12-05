@@ -1,0 +1,23 @@
+{
+  "key_id": "cowork-approver-1",
+  "payload": {
+    "expires_at": "2026-12-06T01:37:06.312994+00:00",
+    "issued_at": "2026-12-05T23:37:06.312994+00:00",
+    "knowledge_refs_hash": "d84c599b38b661764ac1ef97be223d823d5a916ea7a4dfcabaf4d575e82c6652",
+    "local_policy_revision": "1",
+    "nonce": "69e52df885f60e9e1de16168e154f1d7",
+    "package_path": "/SKILL-COLLAB/packages/l1hub_cowork_setup_usability_r0006_1206_REVIEW_INPUT.zip",
+    "package_sha256": "bfc5248916a8025ad5c1d88fca1d11b3e9a7e384a4da152b3e6bf7d880cdeb68",
+    "package_size_bytes": 28758,
+    "ready_sha256": "e43d98419893a498d7633ee7963b2f3b10fe663a9401fb9188a1525206cdd8c4",
+    "repo_id": "1451933830",
+    "request_id": "REQ-L1HUB-COWORK-SETUP-USABILITY-R1-20261206",
+    "request_revision": "1",
+    "request_sha256": "07c919e7982b8f74b0710f5b3b51d83580d935ef02ebe39703da793ab754f3e7",
+    "run_policy_ref": "POLICY-STATIC-V1",
+    "schema": "SKILL_COLLAB_APPROVAL_PAYLOAD_V1",
+    "source_commit": "d029b6dc4caf15fc41974ad1b81523666ea7b621"
+  },
+  "schema": "SKILL_COLLAB_APPROVAL_SIG_V1",
+  "signature": "UrcxFcPaTmWJhLhoLcIgdGfVB0ubo1hsIbtaFXsysQ0WXf4bQYAD5ujAaUyYeJqX4o9awOGWDjmuO5b2VqikAA=="
+}
