@@ -1,0 +1,23 @@
+{
+  "key_id": "cowork-approver-1",
+  "payload": {
+    "expires_at": "2026-12-05T16:45:45.992392+00:00",
+    "issued_at": "2026-12-05T14:45:45.992392+00:00",
+    "knowledge_refs_hash": "d84c599b38b661764ac1ef97be223d823d5a916ea7a4dfcabaf4d575e82c6652",
+    "local_policy_revision": "1",
+    "nonce": "57b84f68466a975a84dadc7ea99bb889",
+    "package_path": "/SKILL-COLLAB/packages/l1-workspace-viewer-wiki-integrated_v0_5_0_1122.zip",
+    "package_sha256": "a133d8703cc36a7f74cce8de1fd37db757052ed6a44030bc05fea89a05c253fa",
+    "package_size_bytes": 117897,
+    "ready_sha256": "6f8246ef922e205ec153c57f0f54456abf1cc0f8860783857ffe00a97d9797ba",
+    "repo_id": "1451933830",
+    "request_id": "REQ-L1-WORKSPACE-VIEWER-V050-DESIGN-R1-20261122",
+    "request_revision": "1",
+    "request_sha256": "6572c8522159e1c18042e929f92390e5f6ea8f39644750f3b0d150bbb742e0c9",
+    "run_policy_ref": "POLICY-STATIC-V1",
+    "schema": "SKILL_COLLAB_APPROVAL_PAYLOAD_V1",
+    "source_commit": "633b346441b53b9b182681660ddc68da52b7463b"
+  },
+  "schema": "SKILL_COLLAB_APPROVAL_SIG_V1",
+  "signature": "fQevptNmAOAivxNSVJMRtk3mJejI91JrONDMsLupo7/aza42CgNdeM5BGiRf9rB1Uerj3X8svRq9flVwt9MzBg=="
+}
