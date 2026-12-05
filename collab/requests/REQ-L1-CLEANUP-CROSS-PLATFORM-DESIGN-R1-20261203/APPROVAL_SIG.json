@@ -1,0 +1,23 @@
+{
+  "key_id": "cowork-approver-1",
+  "payload": {
+    "expires_at": "2026-12-05T16:45:05.146021+00:00",
+    "issued_at": "2026-12-05T14:45:05.146021+00:00",
+    "knowledge_refs_hash": "d84c599b38b661764ac1ef97be223d823d5a916ea7a4dfcabaf4d575e82c6652",
+    "local_policy_revision": "1",
+    "nonce": "7631aadce6f5f616183baddacc8d661b",
+    "package_path": "/SKILL-COLLAB/packages/l1_cleanup_cross_platform_design_r0001_1203_REVIEW_INPUT.zip",
+    "package_sha256": "45c45bc8e07ee3fe207311ad8f6507d3d06ac149f8e4d4f4b61cb7471880fca5",
+    "package_size_bytes": 281387,
+    "ready_sha256": "85a6c20753235b66e1bf8340f126698486f4a712772fe1c4f7d11e4041ddad02",
+    "repo_id": "1451933830",
+    "request_id": "REQ-L1-CLEANUP-CROSS-PLATFORM-DESIGN-R1-20261203",
+    "request_revision": "1",
+    "request_sha256": "42d62cf0ecd1f18d414f5a99ec58f9d4db0c03cc4bc694b0286e2008a7e5cb55",
+    "run_policy_ref": "POLICY-STATIC-V1",
+    "schema": "SKILL_COLLAB_APPROVAL_PAYLOAD_V1",
+    "source_commit": "eb689538ca02c198887cb176ac24acde33d5a435"
+  },
+  "schema": "SKILL_COLLAB_APPROVAL_SIG_V1",
+  "signature": "1IhTrJKo8C2hmmUv+SGlvlw5Ja9BJKRrPgX89f+PwWF19Wv2aqoLIX2+tqU5pOUGum2vXsBlwCbPKoWHHtUsDQ=="
+}
