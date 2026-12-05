@@ -1,0 +1,12 @@
+---
+schema: SKILL_COLLAB_READY_V1
+state: READY
+request_id: REQ-L1-CLEANUP-CROSS-PLATFORM-DESIGN-R1-20261203
+request_revision: 1
+request_path: /SKILL-COLLAB/requests/REQ-L1-CLEANUP-CROSS-PLATFORM-DESIGN-R1-20261203/REQUEST.md
+request_sha256: 42d62cf0ecd1f18d414f5a99ec58f9d4db0c03cc4bc694b0286e2008a7e5cb55
+package_sha256: 45c45bc8e07ee3fe207311ad8f6507d3d06ac149f8e4d4f4b61cb7471880fca5
+baseline_id: COWORK-LIVE-A-20261114
+---
+
+# ready
