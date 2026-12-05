@@ -1,0 +1,12 @@
+---
+schema: SKILL_COLLAB_READY_V1
+state: READY
+request_id: REQ-L1HUB-COWORK-SETUP-USABILITY-R1-20261206
+request_revision: 1
+request_path: /SKILL-COLLAB/requests/REQ-L1HUB-COWORK-SETUP-USABILITY-R1-20261206/REQUEST.md
+request_sha256: 07c919e7982b8f74b0710f5b3b51d83580d935ef02ebe39703da793ab754f3e7
+package_sha256: bfc5248916a8025ad5c1d88fca1d11b3e9a7e384a4da152b3e6bf7d880cdeb68
+baseline_id: COWORK-LIVE-A-20261114
+---
+
+# ready
