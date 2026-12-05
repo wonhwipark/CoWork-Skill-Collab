@@ -4,8 +4,8 @@
 
 - 대상 [셋업 인계서 r0006](https://github.com/wonhwipark/L1Work/blob/90967db3445cdd70ebca6154231ea811061e0880/handoffs/L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0006_20261204_KST.md). 업무 GPT 첫 전달·G0, 저장소 전환, Windows–Linux 왕복·Viewer, 한도 전환, 401·게시 실패 후 재개, 양쪽 승인본 반영에서 사용자 행동과 반복 입력을 검토해요.
 - [정식 R1 REQUEST](../../requests/REQ-L1HUB-COWORK-SETUP-USABILITY-R1-20261206/REQUEST.md) · [SOURCE_PIN](../../requests/REQ-L1HUB-COWORK-SETUP-USABILITY-R1-20261206/SOURCE_PIN.json) · [리뷰 입력 ZIP](../../packages/l1hub_cowork_setup_usability_r0006_1206_REVIEW_INPUT.zip) · [게시 검증 근거](L1HUB_COWORK_USABILITY_R1_PUBLICATION_EVIDENCE_20261206.json).
-- 정식 제출과 원격 바이트 검증 PASS. Commit A `d029b6dc4caf15fc41974ad1b81523666ea7b621`, B `412a6a70e4bb8ee77df4bf64a3ead253ab6f9b9e`. `81cad1a02f5a`에서 보호 서명 파일과 [READY](../../requests/REQ-L1HUB-COWORK-SETUP-USABILITY-R1-20261206/READY.md) 게시, RID·rev·고정 입력 해시 일치 확인. Watcher 실행과 리뷰 결과는 접수 근거로 후속 확인해요.
-- 다음 한 단계 동일 RID의 dispatch와 리뷰 결과·영수증을 확인해 사용자 수동 판정으로 연결해요.
+- 정식 제출과 원격 바이트 검증 PASS. Commit A `d029b6dc4caf15fc41974ad1b81523666ea7b621`, B `412a6a70e4bb8ee77df4bf64a3ead253ab6f9b9e`. `81cad1a02f5a`에서 보호 서명 파일과 [READY](../../requests/REQ-L1HUB-COWORK-SETUP-USABILITY-R1-20261206/READY.md) 게시, RID·rev·고정 입력 해시 일치 확인. `d277eb4c28b4`에서 [Watcher 실행 예약](../../dispatch/REQ-L1HUB-COWORK-SETUP-USABILITY-R1-20261206/DISPATCH_1.md)의 RID·rev·ZIP SHA 일치 확인. 리뷰 결과·영수증 대기 상태예요.
+- 다음 한 단계 동일 RID의 리뷰 결과·영수증을 확인해 사용자 수동 판정으로 연결해요.
 
 ---
 
