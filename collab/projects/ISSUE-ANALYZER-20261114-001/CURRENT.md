@@ -1,5 +1,16 @@
 # Issue Analyzer — CURRENT
 
+## 2026-12-10 KST · Issue Analyzer 결과 연동 인계서 r0001 기술 설계 독립 리뷰 R1
+
+- 12월 9일 게시된 결과 연동 인계서 r0001의 고정 원본 blob `438458f7e287f1134d794d076c6a1fb339bd7d38`을 확인했어요. [인계서 원본](https://github.com/wonhwipark/L1Work/blob/1fb501a08ff52f457240f7ec191e820dcaf52e29/handoffs/L1_ISSUE_ANALYZER_L1HUB_WINDOWS_VIEWER_INTEGRATION_HANDOFF_r0001_20261209_KST.md)
+- 검토 범위는 Work/Evidence 등록·Viewer, L1Hub와 Windows 결과 왕복, 부분 게시와 중복 재개, 오류 가이드·재분석, Viewer 야간 점검의 설계 및 수락 조건이에요. 통합 아키텍처 r0006, 셋업 r0009, Viewer 이관 r0002 원본을 동봉했어요.
+- 요청 `REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210` rev 1의 REQUEST·ZIP·PIN을 게시했고, 원격 바이트 일치와 표준 검사를 확인했어요. [요청서](../../requests/REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210/REQUEST.md) · [SOURCE_PIN](../../requests/REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210/SOURCE_PIN.json) · [리뷰 입력 ZIP](../../packages/issue_analyzer_l1hub_windows_viewer_design_r0001_1210_REVIEW_INPUT.zip) · [게시 검증 근거](L1_ISSUE_ANALYZER_L1HUB_INTEGRATION_DESIGN_R1_PUBLICATION_EVIDENCE_20261210.json)
+- 보호 승인 payload·READY의 입력 해시 일치, Watcher 실행 예약의 RID·리비전·ZIP 해시 일치를 확인했어요. [READY](../../requests/REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210/READY.md) · [실행 예약](../../dispatch/REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210/DISPATCH_1.md)
+- 스냅샷 `702ec9347214` 기준 리뷰 결과·영수증 대기예요. 다음 확인은 같은 RID의 결과·영수증 대조예요.
+- 인계서의 업무 호스트 G0, 실제 설치·L1Hub 왕복·Viewer·야간 시험은 `NOT_RUN`이에요.
+
+---
+
 ## 2026-12-02 KST · Issue Analyzer 원인 분석 업무 GPT 인계 r0003
 
 - **현재** — R2 조건부 판정과 13건 지적의 수락 조건을 r0003으로 정리하고 L1Work main의 handoffs/에 게시했어요. 2026-12-02 16:34 KST 기준 원격 본문·SHA-256·인덱스 등록을 확인했어요. [r0003 인계서](https://github.com/wonhwipark/L1Work/blob/e72733ae16ee3b648815c270b92e758b5d1d191d/handoffs/L1_ISSUE_ANALYZER_LOW_LLM_SOURCE_MAP_RCA_IMPLEMENTATION_HANDOFF_r0003_20261202_KST.md)

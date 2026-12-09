@@ -1,0 +1,107 @@
+{
+  "schema": "REVIEW_PUBLICATION_EVIDENCE_V1",
+  "request_id": "REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210",
+  "request_revision": 1,
+  "work_id": "ISSUE-ANALYZER-20261114-001",
+  "verification": "CoWork publication and PIN validators over GitHub API pinned object bytes; Git blob IDs, ancestors and main checked remotely",
+  "verified_head": "e5691a34dd90ac3cbbb8a55cc55316046ef3301b",
+  "l1work_head": "7f9aa961bde101468596f944ff9e120d768c8aca",
+  "l1work_target_commit_is_ancestor": "1fb501a08ff52f457240f7ec191e820dcaf52e29",
+  "architecture_mirror_blob_matches": true,
+  "commit_a": "1f25924c10ec55f750eab8e2aeaa3a99537ca30b",
+  "commit_a_readback": "EXACT",
+  "commit_b": "e5eeef6f34ad752638d13773f79ddf5d64c9c0e1",
+  "commit_b_readback": "EXACT",
+  "request_sha256": "d44d681ff604779130c81562d88dd0b357fbfd76496bb61cc31e0596adde067c",
+  "package_sha256": "bf4801ec6ae34e1593e99f7b1948e6a2dbf2d699b7c99191f275efb0be06b083",
+  "package_size_bytes": 56624,
+  "request_git_blob": "9fc7c7d5af800213b58920104bce8ab0e4514c2b",
+  "package_git_blob": "6c4c92bdc9390138b6743efae609ecd5ef055d33",
+  "source_pin_git_blob": "38787f9c855b529e15c811b65776278cd4763787",
+  "publication_checks": {
+    "status": "PASS",
+    "architecture_context": "REQUIRED",
+    "zip_names": "PASS",
+    "extraction": "PASS",
+    "files": 6,
+    "manifest": "VERIFIED",
+    "sources": [
+      {
+        "entry": "evidence/L1_ISSUE_ANALYZER_L1HUB_WINDOWS_VIEWER_INTEGRATION_HANDOFF_r0001_20261209_KST.md",
+        "repo": "wonhwipark/L1Work",
+        "path": "handoffs/L1_ISSUE_ANALYZER_L1HUB_WINDOWS_VIEWER_INTEGRATION_HANDOFF_r0001_20261209_KST.md",
+        "commit": "1fb501a08ff52f457240f7ec191e820dcaf52e29",
+        "git_blob": "438458f7e287f1134d794d076c6a1fb339bd7d38",
+        "sha256": "aae03fe88a5bb9ff258713b0b4b213c41c8ca820e28ae02ffccf163f077dffe3",
+        "bytes": 6875
+      },
+      {
+        "entry": "evidence/CoWork_L1_Integrated_Architecture_20261125_KST.html",
+        "repo": "wonhwipark/CoWork-Skill-Collab",
+        "path": "collab/projects/COWORK-SKILL-DISCOVERY-20261112-001/CoWork_L1_Integrated_Architecture_20261125_KST.html",
+        "commit": "e5691a34dd90ac3cbbb8a55cc55316046ef3301b",
+        "git_blob": "b61e19eeac06d524c627657ff63c9a081e037686",
+        "sha256": "6a1f81e0447d1599633285b06bbb9e4c313da52150a6672c9986f0ed22d444eb",
+        "bytes": 44984
+      },
+      {
+        "entry": "evidence/L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0009_20261207_KST.md",
+        "repo": "wonhwipark/L1Work",
+        "path": "handoffs/L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0009_20261207_KST.md",
+        "commit": "7f9aa961bde101468596f944ff9e120d768c8aca",
+        "git_blob": "c185fe4916c25de58d8d47c9ec9892c9597b42cb",
+        "sha256": "1623b705f7b50b81f3f1af486bbb83e476bee01a980d36eafb58dc45a26c2eba",
+        "bytes": 92319
+      },
+      {
+        "entry": "evidence/L1_VIEWER_DEVELOPMENT_OWNERSHIP_TRANSITION_HANDOFF_r0002_20261130_KST.md",
+        "repo": "wonhwipark/L1Work",
+        "path": "handoffs/L1_VIEWER_DEVELOPMENT_OWNERSHIP_TRANSITION_HANDOFF_r0002_20261130_KST.md",
+        "commit": "7f9aa961bde101468596f944ff9e120d768c8aca",
+        "git_blob": "937b0cea38089b96ddcda17cd5b42e0bb4bb8394",
+        "sha256": "5a48ce4de5e33e4ec82ed0c1037601e0a4821f6571e62aebe5d1f9fc6279302d",
+        "bytes": 19286
+      }
+    ],
+    "knowledge_refs_verified": 0,
+    "verified_head": "e5691a34dd90ac3cbbb8a55cc55316046ef3301b"
+  },
+  "pin_preflight": {
+    "status": "PASS_PINNED_INPUTS_ONLY",
+    "request_id": "REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210",
+    "request_revision": 1,
+    "pinned_commit": "1f25924c10ec55f750eab8e2aeaa3a99537ca30b",
+    "request_sha256": "d44d681ff604779130c81562d88dd0b357fbfd76496bb61cc31e0596adde067c",
+    "package_sha256": "bf4801ec6ae34e1593e99f7b1948e6a2dbf2d699b7c99191f275efb0be06b083",
+    "package_size_bytes": 56624,
+    "skill_id": "issue-analyzer",
+    "run_policy_ref": "POLICY-STATIC-V1",
+    "approval_mode": "manual",
+    "signer_authority": "NOT_VERIFIED",
+    "ready_or_model_calls": 0,
+    "next_gate": "PROTECTED_SIGNER_AUTHORITY_AND_DUPLICATE_CHECK"
+  },
+  "post_submission": {
+    "snapshot": "702ec93472149dfd6efc6c74cb111081c6d7b310",
+    "observed": {
+      "sig": "FOUND",
+      "ready": "FOUND",
+      "dispatch": "FOUND",
+      "result": "NOT_FOUND",
+      "receipt": "NOT_FOUND"
+    },
+    "state": "DISPATCH_RECORDED",
+    "signed_payload_bindings": {
+      "bindings": "PASS",
+      "ready_sha256": "06710caaf1107e1b3a9d617b51ebd1396df70f248dc1354db47c86cc572eb36a",
+      "issued_at": "2026-12-09T16:20:42.864940+00:00",
+      "expires_at": "2026-12-09T18:20:42.864940+00:00"
+    },
+    "approval_sig_blob": "8d1da9a513f262d9db9f4725c44f8a05cc2ecc49",
+    "ready_blob": "71afe1b762d52db264522363044d8591ed182bd6",
+    "dispatch_blob": "f4b887f79f85a41fb185ea72e7af46ca1df397e4",
+    "dispatch_processing_key": "REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210|1|bf4801ec6ae34e1593e99f7b1948e6a2dbf2d699b7c99191f275efb0be06b083|1",
+    "result_blob": null,
+    "receipt_blob": null
+  }
+}
