@@ -6,7 +6,8 @@
 - 검토 범위는 Work/Evidence 등록·Viewer, L1Hub와 Windows 결과 왕복, 부분 게시와 중복 재개, 오류 가이드·재분석, Viewer 야간 점검의 설계 및 수락 조건이에요. 통합 아키텍처 r0006, 셋업 r0009, Viewer 이관 r0002 원본을 동봉했어요.
 - 요청 `REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210` rev 1의 REQUEST·ZIP·PIN을 게시했고, 원격 바이트 일치와 표준 검사를 확인했어요. [요청서](../../requests/REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210/REQUEST.md) · [SOURCE_PIN](../../requests/REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210/SOURCE_PIN.json) · [리뷰 입력 ZIP](../../packages/issue_analyzer_l1hub_windows_viewer_design_r0001_1210_REVIEW_INPUT.zip) · [게시 검증 근거](L1_ISSUE_ANALYZER_L1HUB_INTEGRATION_DESIGN_R1_PUBLICATION_EVIDENCE_20261210.json)
 - 보호 승인 payload·READY의 입력 해시 일치, Watcher 실행 예약의 RID·리비전·ZIP 해시 일치를 확인했어요. [READY](../../requests/REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210/READY.md) · [실행 예약](../../dispatch/REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210/DISPATCH_1.md)
-- 스냅샷 `702ec9347214` 기준 리뷰 결과·영수증 대기예요. 다음 확인은 같은 RID의 결과·영수증 대조예요.
+- **Claude 독립 리뷰 완료:** 같은 RID·rev·ZIP 해시와 완료 영수증을 대조했어요. 리뷰어 판정은 **보완 필요**, 차단 3건·주요 8건·경미 4건이에요. [리뷰 결과](../../reviews/REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210/REVIEW_RESULT_1.md) · [영수증](../../receipts/REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210/RECEIPT_1.md)
+- 차단 항목은 Viewer 실패·Windows 수신 불가 시 완료 상태, 재분석 결과의 REV 부여, Issue Analyzer 결과 영수증의 필수 결속 필드예요. 리뷰어는 G0 요청문 발행 전 이 세 항목의 문서 보완을 요청했어요.
 - 인계서의 업무 호스트 G0, 실제 설치·L1Hub 왕복·Viewer·야간 시험은 `NOT_RUN`이에요.
 
 ---
