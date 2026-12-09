@@ -1,0 +1,23 @@
+{
+  "key_id": "cowork-approver-1",
+  "payload": {
+    "expires_at": "2026-12-09T18:20:42.864940+00:00",
+    "issued_at": "2026-12-09T16:20:42.864940+00:00",
+    "knowledge_refs_hash": "d84c599b38b661764ac1ef97be223d823d5a916ea7a4dfcabaf4d575e82c6652",
+    "local_policy_revision": "1",
+    "nonce": "acca9db453929aa7c58c55196d7baefa",
+    "package_path": "/SKILL-COLLAB/packages/issue_analyzer_l1hub_windows_viewer_design_r0001_1210_REVIEW_INPUT.zip",
+    "package_sha256": "bf4801ec6ae34e1593e99f7b1948e6a2dbf2d699b7c99191f275efb0be06b083",
+    "package_size_bytes": 56624,
+    "ready_sha256": "06710caaf1107e1b3a9d617b51ebd1396df70f248dc1354db47c86cc572eb36a",
+    "repo_id": "1451933830",
+    "request_id": "REQ-L1-ISSUE-ANALYZER-L1HUB-INTEGRATION-DESIGN-R1-20261210",
+    "request_revision": "1",
+    "request_sha256": "d44d681ff604779130c81562d88dd0b357fbfd76496bb61cc31e0596adde067c",
+    "run_policy_ref": "POLICY-STATIC-V1",
+    "schema": "SKILL_COLLAB_APPROVAL_PAYLOAD_V1",
+    "source_commit": "1f25924c10ec55f750eab8e2aeaa3a99537ca30b"
+  },
+  "schema": "SKILL_COLLAB_APPROVAL_SIG_V1",
+  "signature": "dNiEvbzQWsjiThcskOZFpT7HHGLdoiw5dSNq8r0ehrrRBylmvKjZ18nD2c388J87LqO2nvq8O29s+44Dw69CDg=="
+}
