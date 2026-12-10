@@ -1,0 +1,23 @@
+{
+  "key_id": "cowork-approver-1",
+  "payload": {
+    "expires_at": "2026-12-10T17:24:39.010847+00:00",
+    "issued_at": "2026-12-10T15:24:39.010847+00:00",
+    "knowledge_refs_hash": "d84c599b38b661764ac1ef97be223d823d5a916ea7a4dfcabaf4d575e82c6652",
+    "local_policy_revision": "1",
+    "nonce": "8fdef49f0b05da6fa8762d2a5e4848d1",
+    "package_path": "/SKILL-COLLAB/packages/l1hub_cowork_publish_roles_r0010_1211_REVIEW_INPUT.zip",
+    "package_sha256": "805ed964bb47de490e50d5e3476ebbb7d0f2822bae8c3e3edca84335740685e1",
+    "package_size_bytes": 150332,
+    "ready_sha256": "8c72cdd02e19f2b4ebca1e9b7884ed310f65e88fe652af6ca8b8f826703a46c9",
+    "repo_id": "1451933830",
+    "request_id": "REQ-L1HUB-COWORK-SKILL-PUBLISH-RESPONSIBILITY-R1-20261211",
+    "request_revision": "1",
+    "request_sha256": "fa3ec6c214b81e0908039b317127fc435ef90813842e89928d02850b47d0c1d2",
+    "run_policy_ref": "POLICY-STATIC-V1",
+    "schema": "SKILL_COLLAB_APPROVAL_PAYLOAD_V1",
+    "source_commit": "bd9f952181b414bd476848b1e89f857586f08350"
+  },
+  "schema": "SKILL_COLLAB_APPROVAL_SIG_V1",
+  "signature": "ntCO7MlHUAs9pmzZRPsVrdQQIbjWiGcKIQAlDeAwKy8AQMg8hFAhB8WmFsQpKcD1rz1YKwZpUwpu7QgioRBJBA=="
+}
