@@ -1,0 +1,1 @@
+{"processing_key": "REQ-L1HUB-COWORK-SKILL-PUBLISH-RESPONSIBILITY-R1-20261211|1|805ed964bb47de490e50d5e3476ebbb7d0f2822bae8c3e3edca84335740685e1|1", "request_id": "REQ-L1HUB-COWORK-SKILL-PUBLISH-RESPONSIBILITY-R1-20261211", "request_revision": "1", "package_sha256": "805ed964bb47de490e50d5e3476ebbb7d0f2822bae8c3e3edca84335740685e1", "ok": true, "watcher_version": "0.2.36"}
