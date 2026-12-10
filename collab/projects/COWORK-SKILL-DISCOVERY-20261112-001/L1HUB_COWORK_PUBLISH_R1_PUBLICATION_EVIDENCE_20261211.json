@@ -1,0 +1,44 @@
+{
+  "schema": "REVIEW_PUBLICATION_EVIDENCE_V1",
+  "request_id": "REQ-L1HUB-COWORK-SKILL-PUBLISH-RESPONSIBILITY-R1-20261211",
+  "review_target": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0010_20261211_KST.md",
+  "review_status": "SUBMITTED_AWAITING_PROTECTED_SIGNER",
+  "verified_head_at_commit_a": "5c92e185a3f32170180acfdb0748816955618c32",
+  "commit_a": "bd9f952181b414bd476848b1e89f857586f08350",
+  "commit_b": "639d2e9d836e09489243eef6ed94118203717161",
+  "request_blob": "17fa98a81772194a78be942ade4f98cf466b2f21",
+  "request_sha256": "fa3ec6c214b81e0908039b317127fc435ef90813842e89928d02850b47d0c1d2",
+  "package_blob": "1bab88fcb137d6c83e2b589f3b694792a0624615",
+  "package_sha256": "805ed964bb47de490e50d5e3476ebbb7d0f2822bae8c3e3edca84335740685e1",
+  "package_bytes": 150332,
+  "source_pin_commit": "bd9f952181b414bd476848b1e89f857586f08350",
+  "source_pin_repo_id": "1451933830",
+  "publication_checks": {
+    "status": "PASS_MANUAL_EQUIVALENT",
+    "request_pin_ancestry": "PASS",
+    "package_git_blob_readback": "PASS",
+    "zip_crc_and_entry_count": "PASS_4_FILES",
+    "source_manifest": "CREATED_WITH_PINNED_SOURCES",
+    "architecture": {
+      "repo": "wonhwipark/CoWork-Skill-Collab",
+      "git_blob": "b61e19eeac06d524c627657ff63c9a081e037686",
+      "sha256": "6a1f81e0447d1599633285b06bbb9e4c313da52150a6672c9986f0ed22d444eb",
+      "bytes": 44984
+    },
+    "handoff": {
+      "repo": "wonhwipark/L1Work",
+      "git_blob": "3d9293fef5e536a74b60ff6840a976cbe0993665",
+      "sha256": "6a82503939d9bfb80a9b6a6ff7303fa833e572239aceb7e7af5a95d4c161de12",
+      "bytes": 101126
+    },
+    "gate_python": "NOT_RUN_LOCAL_CLONE_UNAVAILABLE"
+  },
+  "authorization": "NOT_CHECKED",
+  "protected_signer": "NOT_OBSERVED",
+  "ready": "NOT_OBSERVED",
+  "dispatch": "NOT_OBSERVED",
+  "review_result": "NOT_OBSERVED",
+  "receipt": "NOT_OBSERVED",
+  "final_handoff": "ON_HOLD_UNTIL_INDEPENDENT_REVIEW_AND_GPT_DISPOSITION",
+  "notes": "GitHub connector write-only publishing path. Did not bypass protected signer; READY deliberately not created. Automatic host execution not inferred from submission."
+}
