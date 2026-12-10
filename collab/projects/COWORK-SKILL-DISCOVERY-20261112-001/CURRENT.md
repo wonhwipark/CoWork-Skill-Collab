@@ -1,5 +1,16 @@
 # COWORK-SKILL-DISCOVERY-20261112-001 — CURRENT
 
+## 2026-12-11 KST — r0010 Linux CoWork 공통 게시 책임 보강·정식 독립 리뷰 R1 제출
+
+- 사용자가 Linux 감시기·오케스트레이션과 승인 스킬 공통 게시 도구의 역할 분리를 명확히 하고, **정식 독립 리뷰를 받은 다음 최종 인계**하도록 요청.
+- [L1Work r0010 리뷰 제출용 초안](https://github.com/wonhwipark/L1Work/blob/main/handoffs/L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0010_20261211_KST.md) §9.2 추가: 감시기 요청 접수, 오케스트레이션 작업/상태 조율, Linux Agent Issue Analyzer 수정·시험, 승인 담당 승인, 공통 게시 도구의 `l1-private-skills/` 게시·원격 검증, Windows 다운로드/활성본 대조를 책임별로 분리. 기존 r0009·HTML r0006·운영 LIVE 불변.
+- 정식 새 R1 RID `REQ-L1HUB-COWORK-SKILL-PUBLISH-RESPONSIBILITY-R1-20261211` rev 1. [REQUEST](../../requests/REQ-L1HUB-COWORK-SKILL-PUBLISH-RESPONSIBILITY-R1-20261211/REQUEST.md) · [PIN](../../requests/REQ-L1HUB-COWORK-SKILL-PUBLISH-RESPONSIBILITY-R1-20261211/SOURCE_PIN.json) · [고정 리뷰 ZIP](../../packages/l1hub_cowork_publish_roles_r0010_1211_REVIEW_INPUT.zip) · [제출 증거](L1HUB_COWORK_PUBLISH_R1_PUBLICATION_EVIDENCE_20261211.json).
+- REQUEST+ZIP Commit A `bd9f952181b4`, PIN Commit B `639d2e9d836e`, 원격 readback/PIN 부모 일치·ZIP 4개 엔트리 CRC PASS. SHA-256 패키지 `805ed964bb47de490e50d5e3476ebbb7d0f2822bae8c3e3edca84335740685e1`. 제출 검사는 API 수동 동등 대조, `review_request_gate.py` 로컬 실행은 NOT_RUN.
+- 최근 조회에서 보호 `APPROVAL_SIG`·`READY`·dispatch·review result·receipt **NOT_OBSERVED**; 정식 제출 완료(보호 signer 승인 대기), HOST_ACK=UNKNOWN. 신규 보호 승인/서명/READY를 GPT가 생성하지 않음. **최종 인계 보류**, r0010은 검토 초안만. 업무 Linux G0~G4·실제 공통 게시 도구 존재·자동 트리거·Windows 활성 스킬 적용은 모두 미검증.
+- **NEXT_ONE_ACTION:** 기존 보호 signer의 동일 RID 접수/승인·READY 상태를 확인; 리뷰 결과·영수증이 생기면 정합성 검증 및 GPT 판정→필요 최소 수정→최종 업무 GPT 인계. 동일 RID 중복 제출·임의 READY·운영 Job 실행 금지.
+
+---
+
 ## 2026-12-06 KST — L1Hub CoWork 셋업 인계서 r0006 사용자 편의성 R1
 
 - 대상 [셋업 인계서 r0006](https://github.com/wonhwipark/L1Work/blob/90967db3445cdd70ebca6154231ea811061e0880/handoffs/L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0006_20261204_KST.md). 업무 GPT 첫 전달·G0, 저장소 전환, Windows–Linux 왕복·Viewer, 한도 전환, 401·게시 실패 후 재개, 양쪽 승인본 반영에서 사용자 행동과 반복 입력을 검토해요.
