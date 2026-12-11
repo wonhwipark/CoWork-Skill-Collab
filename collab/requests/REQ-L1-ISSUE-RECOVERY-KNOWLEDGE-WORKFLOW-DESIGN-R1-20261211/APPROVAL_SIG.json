@@ -1,0 +1,23 @@
+{
+  "key_id": "cowork-approver-1",
+  "payload": {
+    "expires_at": "2026-12-11T15:53:46.124962+00:00",
+    "issued_at": "2026-12-11T13:53:46.124962+00:00",
+    "knowledge_refs_hash": "d84c599b38b661764ac1ef97be223d823d5a916ea7a4dfcabaf4d575e82c6652",
+    "local_policy_revision": "1",
+    "nonce": "ada47ed21111a9b96e086b333ad78f3a",
+    "package_path": "/SKILL-COLLAB/packages/l1_issue_recovery_knowledge_workflow_design_r0001_1211_REVIEW_INPUT.zip",
+    "package_sha256": "fe85fc9ad9d830070838793d4c129d4ad4472fdf385b522596ccd60b43a5fd6d",
+    "package_size_bytes": 112107,
+    "ready_sha256": "45540fafcda85ea05fb836c70c2a0fd9e6d548b94a14a62ceb67fde034488a09",
+    "repo_id": "1451933830",
+    "request_id": "REQ-L1-ISSUE-RECOVERY-KNOWLEDGE-WORKFLOW-DESIGN-R1-20261211",
+    "request_revision": "1",
+    "request_sha256": "c5f17bf6333bef807f986f6a505b92c5cec558efbba6338985f58e57dc2e8098",
+    "run_policy_ref": "POLICY-STATIC-V1",
+    "schema": "SKILL_COLLAB_APPROVAL_PAYLOAD_V1",
+    "source_commit": "0c1a8eefe4b1765ab4f532feadd793edae8b7b03"
+  },
+  "schema": "SKILL_COLLAB_APPROVAL_SIG_V1",
+  "signature": "hdOc51SfKfjnpS13Y5A+YB/lr+nykvy+6oxcG2+gSY3IZmiTyAt2FEyWesB6KtY9fGN/bvEQRYt2URVtS3apAg=="
+}
