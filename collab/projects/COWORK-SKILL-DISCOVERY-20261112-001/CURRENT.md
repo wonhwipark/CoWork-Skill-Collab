@@ -1,5 +1,14 @@
 # COWORK-SKILL-DISCOVERY-20261112-001 — CURRENT
 
+## 2026-12-12 KST — L1 Cleanup v0.13.8 개발 후보 통합 및 실제 CI 검증 (정식 배포 보류)
+
+- 사용자 지시: r0002 및 R1 판정(주요 5/경미 6), OpenCode 14일 보존을 반영해 실제 스킬을 수정·시험하고 L1Work Releases로 최종 배포. 기존 GitHub Actions 일회성 개발·시험 방식 재사용 승인.
+- 직접 실행: L1Work main [workflow](https://github.com/wonhwipark/L1Work/blob/ff30efee4f40033b44416ae072103633512481e2/.github/workflows/l1-cleanup-v0138-integration-once.yml), [성공 Run 48907803091](https://github.com/wonhwipark/L1Work/actions/runs/48907803091). 실제 원본 v0.13.7 Release 216672 B 및 SHA-256/CRC/manifest, r0002 후보 ZIP SHA-256 검증 PASS. 최초 import 오류 및 7일 시험 fixture 충돌, 후속 patch anchor/YAML 오류 수정 후 재시험.
+- 개발 구현: 수동 audit/policy-audit 환경 진단·보고 링크, 기존 OpenCode DB 14일 최소 기준/구 계획 및 cutoff 검증·별도 승인 계획, 등록 스킬 경로 탐색, 중복 파일/루트 집계 완화, canonical/link/reparse/mount 보호, 기존 artifact 계획의 경로 변조 검증, VS Code 버전/cache 검토 힌트, DB/격리/purge 관측 볼륨 free delta 분리. **신규 스킬 root 활동 게이트 미검증으로 실제 격리 차단**, 일반 후보는 검토 전용. 운영 예약 경로 및 기존 설치/데이터 변경 없음.
+- 실제 GitHub Ubuntu runner: 원본 148/148 PASS, 신규 inventory 12/12 PASS, 전체 개발 통합 166/166 PASS, compileall 및 격리 synthetic HOME 수동 CLI routing/read-only PASS. 새 개발 ZIP CRC·manifest/contents SHA 확인 PASS. 실제 Windows·업무 Linux 설치 환경, 완전한 provider 중복 스캔 제거, 새 root 활동 검증 및 승인→실행, 실제 삭제량 귀속 검증은 미완료/NOT_RUN. 기존 R1은 코드/실행 독립 리뷰가 아님.
+- 산출물: `l1-cleanup_v0_13_8_1212_development.zip`, 228589 B, SHA-256 `bf77bb1557548c57fbff6cdcb808f64593bf884e50d469c3dd3565cf51ee9a80`. [Actions artifact 16586703920 (7일 보존, 개발용 ZIP 포함)](https://github.com/wonhwipark/L1Work/actions/runs/48907803091/artifacts/16586703920), 외부 artifact ZIP 311503 B / SHA-256 `0f35ca9ae47ab62ce9a70947e4b118a74274469ca566c835a1d9ae14d4e8f408`. 공개 안정 Release에는 미게시. 새 인계서 없음.
+- 판정: DEVELOPMENT_NOT_FOR_DEPLOYMENT. 현재 L1Work 공개 안정본 v0.13.7 유지. 신규 리뷰 요청/모델 호출/호스트 설치/운영 삭제 0. NEXT_ONE_ACTION: 남은 r0002 G0~G4 안전·실효성 및 Windows 검증을 기존 workflow 개발에서 완료하고 배포 게이트 통과 시 v0.13.8 Release asset/index/notes/원격 bytes 확인.
+
 ## 2026-12-12 KST — L1 Cleanup R1 판정 및 OpenCode 14일 보존 정책 반영
 
 - [개선 설계 r0002 및 GPT 판정](L1_CLEANUP_OPERATING_CONCEPT_AND_IMPROVEMENT_DESIGN_r0002_20261212_KST.md), commit 416b003852ed7bdba0f510cca5fadf5b69eb1f34 / blob 8a88cb77173c3bc61bf67a7b7753c9f70200e0cd / 원격 본문 일치. r0001 리뷰 고정 입력 보존.
