@@ -1,5 +1,16 @@
 # COWORK-SKILL-DISCOVERY-20261112-001 — CURRENT
 
+## 2026-12-12 KST — L1 Cleanup v0.13.8 Windows/Linux CI 후속 검증 / 최종 Release 미게시
+
+- 사용자 승인된 동일 개발 작업에서 기존 L1Work 일회성 workflow 재사용, 원본 ZIP을 Actions artifact로 실제 회수(216672 B, SHA-256 a1a2daf42bb079bd7531ce73376f014dff9a2b4218bbd73c99a64be50d90f2f2). 별도 인계서·신규 모델 호출·운영 설치/실제 삭제 없음.
+- 최신 [commit 6d4ab56039ff](https://github.com/wonhwipark/L1Work/commit/6d4ab56039ffe9fa6eb24e9cb70a4bdb2f742986), [Run 48909352510](https://github.com/wonhwipark/L1Work/actions/runs/48909352510). v0.13.7 Windows baseline 111 PASS/34 FAIL/3 SKIP; 8차 116 PASS/47 FAIL/3 SKIP → 9차 159 PASS/4 FAIL/3 SKIP → 10차 164 PASS/0 FAIL/3 SKIP. Linux 167/167 PASS, 동일 10차 ZIP 직접 로컬 추출·회귀 167/167 PASS, 기존 manual synthetic HOME CLI PASS.
+- 실제 코드 보완: Windows DirEntry 식별값 대신 no-follow lstat 사용, canonical short/long 경로 격리 검증, CLion 캐시 보호 경로, SQLite dbstat 미지원만 core metadata 검증에 따라 별도 처리하고 timeout/불명은 차단, 14일 사용 설명 정합화, 기존 0.13.7→0.13.8 설치 호환 준비 및 development 설치 차단. 신규 스킬 root 격리에는 현재 사용자 home, Linux 사용자/권한, 기존 /proc 및 Windows 파일 공유 검사·실행 직전 재확인 조건을 추가. ACTIVE/UNKNOWN 차단. 점검은 비원자적, 실제 운영 안전 보장 아님. 신규 root의 실제 격리 성공은 mock guard 합성 시험이며 실제 held-file 부정 시험 별도.
+- [개발 ZIP 포함 artifact 16588646059](https://github.com/wonhwipark/L1Work/actions/runs/48909352510/artifacts/16588646059) (7일 보존); 내부 l1-cleanup_v0_13_8_1212_development.zip 230841 B / SHA-256 8bde24aa33c96067e0f3e1d8f32a85b357a3333f0fd630d9ed40ca5fbac9bc9d. 직접 내려받아 61개 entry CRC/대소문자 중복/경로/심링크/manifest/contents 해시 대조 PASS, Linux development install guard PASS. 운영 배포용 아님.
+- 남은 게이트: 실제 사용자 환경의 설치본·원래 누락 원인/실제 확보량 검증, 신규 root 실제 guard 성공/복구 및 Windows 수동 CLI 현장 검증, 기존 provider 중복 스캔/안전 계획 및 실효성 상세 요구 완전성, 최종 배포용 패키지·독립 코드 검증·release readback 미완료. 설계 R1을 코드 독립 리뷰 PASS로 승격하지 않음.
+- 현재 Release v0.13.7 유지, PUBLIC_RELEASE=BLOCKED_NOT_POSTED. NEXT_ONE_ACTION: 같은 workflow/고정 원본·최신 후보에서 남은 안전·실효성 게이트를 검증 후 정식 ZIP과 Release 자산 게시/원격 해시 확인. 미검증 후보를 최종 Release로 게시하지 않음.
+
+---
+
 ## 2026-12-12 KST — L1 Cleanup v0.13.8 개발 후보 통합 및 실제 CI 검증 (정식 배포 보류)
 
 - 사용자 지시: r0002 및 R1 판정(주요 5/경미 6), OpenCode 14일 보존을 반영해 실제 스킬을 수정·시험하고 L1Work Releases로 최종 배포. 기존 GitHub Actions 일회성 개발·시험 방식 재사용 승인.
