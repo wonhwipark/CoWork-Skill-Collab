@@ -1,5 +1,15 @@
 # COWORK-SKILL-DISCOVERY-20261112-001 — CURRENT
 
+## 2026-12-12 KST — L1 Cleanup R1 판정 및 OpenCode 14일 보존 정책 반영
+
+- [개선 설계 r0002 및 GPT 판정](L1_CLEANUP_OPERATING_CONCEPT_AND_IMPROVEMENT_DESIGN_r0002_20261212_KST.md), commit 416b003852ed7bdba0f510cca5fadf5b69eb1f34 / blob 8a88cb77173c3bc61bf67a7b7753c9f70200e0cd / 원격 본문 일치. r0001 리뷰 고정 입력 보존.
+- [R1 결과](../../reviews/REQ-L1-CLEANUP-CROSS-PLATFORM-DESIGN-R1-20261203/REVIEW_RESULT_1.md) · [영수증](../../receipts/REQ-L1-CLEANUP-CROSS-PLATFORM-DESIGN-R1-20261203/RECEIPT_1.md). RID/rev1/ZIP SHA-256 일치, COMPLETED/ok=true/watcher 0.2.36. APPROVAL_SIG/READY 게시 확인, 별도 서명 암호 검증 NOT_RUN. Claude·GPT 모두 ACCEPT_WITH_CORRECTIONS(설계), BLOCKING 0/MAJOR 5/MINOR 6. 원본·후보 ZIP 내부 및 AR01~10 리뷰어 미검증; 구현·배포 승인 아님.
+- 사용자 결정: 기존 OpenCode DB event prune의 비활성 세션 14일 보존 정책(기존 7일 기본안 변경), 최신·활성·불명 세션 및 session/message/part/event_sequence, DB 원본/인증/설정/백업 보호. 기본 audit에서 14일 계획 연결, 명시 승인·종료·백업·검증·VACUUM 기존 계약 유지. 개별 event 시각 불명 시 검증된 세션 기준 및 불확실 제외. 자동 예약 삭제/실제 삭제 미승인·미실행.
+- M1~M5/m1~m6 설계 반영: 기존 명령 매핑, 상태→plan 계약, free delta 측정 3종, 링크·볼륨 경계, 항목/전체 plan 실패 차단(기존 batch 보호 유지), 예약 회귀/정책/마스킹/KPI. 신규 코드/통합 시험/실환경/삭제/정식 배포 NOT_RUN. L1Work 최신 공개 v0.13.7은 12-10 Release 자산으로 확인.
+- NEXT_ONE_ACTION: G0 원본·설치본·기존 실제 보고 및 누락 원인 매핑 후 r0002 최소 구현·시험. 독립 코드 검증의 부족은 향후 승인된 리뷰에서 평문 원본 발췌와 AR_INDEX 제공으로 보완. 신규 리뷰·운영 설치·삭제 실행 없음.
+
+---
+
 ## 2026-12-11 KST — r0010 Linux CoWork 공통 게시 책임 보강·정식 독립 리뷰 R1 제출
 
 - 사용자가 Linux 감시기·오케스트레이션과 승인 스킬 공통 게시 도구의 역할 분리를 명확히 하고, **정식 독립 리뷰를 받은 다음 최종 인계**하도록 요청.
