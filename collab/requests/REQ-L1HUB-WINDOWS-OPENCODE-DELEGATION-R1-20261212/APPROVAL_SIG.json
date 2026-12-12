@@ -1,0 +1,23 @@
+{
+  "key_id": "cowork-approver-1",
+  "payload": {
+    "expires_at": "2026-12-12T07:43:39.421859+00:00",
+    "issued_at": "2026-12-12T05:43:39.421859+00:00",
+    "knowledge_refs_hash": "d84c599b38b661764ac1ef97be223d823d5a916ea7a4dfcabaf4d575e82c6652",
+    "local_policy_revision": "1",
+    "nonce": "481b06ea204e4acb7428b76217adf97a",
+    "package_path": "/SKILL-COLLAB/packages/l1hub_windows_opencode_delegation_r0001_1212_REVIEW_INPUT.zip",
+    "package_sha256": "3645e22a34b98eb959050d42d8e191cfd6160b5668f13e808edc4487d9034c11",
+    "package_size_bytes": 169350,
+    "ready_sha256": "f9e6bbd64cf1570aa16f668eb8cd0a472a17bb556f582855c0f3e1e8e330ab6d",
+    "repo_id": "1451933830",
+    "request_id": "REQ-L1HUB-WINDOWS-OPENCODE-DELEGATION-R1-20261212",
+    "request_revision": "1",
+    "request_sha256": "61ae68420956ccf59227255da234107083f5dfed36576d3b02e33b2cd28aaad3",
+    "run_policy_ref": "POLICY-STATIC-V1",
+    "schema": "SKILL_COLLAB_APPROVAL_PAYLOAD_V1",
+    "source_commit": "58e5f99389dfdc27ad2ab4fbdc10c7b995f3ce99"
+  },
+  "schema": "SKILL_COLLAB_APPROVAL_SIG_V1",
+  "signature": "LPF0Vz3ZUQMrD1Ha6tGXO08cAPEg7QLZEdA4P50Su/KrGF4DnlWYE9oWa0IPUrScw+l2TzISxiH00FcSNsQcDw=="
+}
